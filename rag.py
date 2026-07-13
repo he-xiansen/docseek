@@ -1,5 +1,6 @@
 """RAG 引擎：查询向量化 -> 检索 -> 拼提示词 -> 流式生成"""
 import json
+import threading
 from pathlib import Path
 
 import httpx
@@ -35,28 +36,27 @@ def _save_conversations(convs):
 
 def _embed_query(query, cfg):
     """向量化查询"""
-    client = httpx.Client(timeout=30.0)
-    base_url = cfg["api_base_url"].rstrip("/")
-    headers = {}
-    if cfg.get("api_key"):
-        headers["Authorization"] = f"Bearer {cfg['api_key']}"
+    with httpx.Client(timeout=30.0) as client:
+        base_url = cfg["api_base_url"].rstrip("/")
+        headers = {}
+        if cfg.get("api_key"):
+            headers["Authorization"] = f"Bearer {cfg['api_key']}"
 
-    payload = {
-        "model": cfg["embedding_model"],
-        "input": [query],
-    }
-    resp = client.post(
-        f"{base_url}/embeddings",
-        json=payload,
-        headers=headers,
-    )
-    client.close()
+        payload = {
+            "model": cfg["embedding_model"],
+            "input": [query],
+        }
+        resp = client.post(
+            f"{base_url}/embeddings",
+            json=payload,
+            headers=headers,
+        )
 
-    if resp.status_code != 200:
-        raise RuntimeError(f"Embedding API 错误 ({resp.status_code})")
+        if resp.status_code != 200:
+            raise RuntimeError(f"Embedding API 错误 ({resp.status_code})")
 
-    data = resp.json()
-    return data["data"][0]["embedding"]
+        data = resp.json()
+        return data["data"][0]["embedding"]
 
 
 def _build_messages(context_chunks, history_messages, user_query, history_turns):
@@ -76,7 +76,10 @@ def _build_messages(context_chunks, history_messages, user_query, history_turns)
 
     # 拼入对话历史（最近 N 轮）
     if history_messages and history_turns > 0:
-        recent = history_messages[-(history_turns * 2):]
+        recent = [
+            {"role": m["role"], "content": m["content"]}
+            for m in history_messages[-(history_turns * 2):]
+        ]
         messages.extend(recent)
 
     # 拼入当前问题
@@ -137,8 +140,9 @@ def chat(conversation_id, kb_id, message, conv_manager):
             timeout=120.0,
         ) as resp:
             if resp.status_code != 200:
+                body = resp.read().decode(errors="replace")
                 yield {"type": "error",
-                       "data": f"Chat API 错误 ({resp.status_code}): {resp.text[:200]}"}
+                       "data": f"Chat API 错误 ({resp.status_code}): {body[:200]}"}
                 return
 
             for line in resp.iter_lines():
@@ -180,58 +184,65 @@ class ConversationManager:
 
     def __init__(self):
         self._convs = _load_conversations()
+        self._lock = threading.Lock()
 
     def _persist(self):
         _save_conversations(self._convs)
 
     def list(self, kb_id):
-        return sorted(
-            [c for c in self._convs if c["kb_id"] == kb_id],
-            key=lambda c: c.get("created_at", ""),
-            reverse=True,
-        )
+        with self._lock:
+            return sorted(
+                [c for c in self._convs if c["kb_id"] == kb_id],
+                key=lambda c: c.get("created_at", ""),
+                reverse=True,
+            )
 
     def create(self, kb_id, title):
-        import uuid
-        from datetime import datetime
-        conv = {
-            "id": uuid.uuid4().hex[:12],
-            "kb_id": kb_id,
-            "title": title[:50],
-            "created_at": datetime.now().isoformat(),
-            "messages": [],
-        }
-        self._convs.append(conv)
-        self._persist()
-        return conv
+        with self._lock:
+            import uuid
+            from datetime import datetime
+            conv = {
+                "id": uuid.uuid4().hex[:12],
+                "kb_id": kb_id,
+                "title": title[:50],
+                "created_at": datetime.now().isoformat(),
+                "messages": [],
+            }
+            self._convs.append(conv)
+            self._persist()
+            return conv
 
     def delete(self, conv_id):
-        self._convs = [c for c in self._convs if c["id"] != conv_id]
-        self._persist()
-        return True
+        with self._lock:
+            self._convs = [c for c in self._convs if c["id"] != conv_id]
+            self._persist()
+            return True
 
     def get_messages(self, conv_id):
-        for c in self._convs:
-            if c["id"] == conv_id:
-                return c.get("messages", [])
-        return []
+        with self._lock:
+            for c in self._convs:
+                if c["id"] == conv_id:
+                    return c.get("messages", [])
+            return []
 
     def add_message(self, conv_id, role, content, references=None):
-        msg = {"role": role, "content": content}
-        if references:
-            msg["references"] = references
-        for c in self._convs:
-            if c["id"] == conv_id:
-                # 自动生成标题（首条用户消息）
-                if not c.get("title") and role == "user":
-                    c["title"] = content[:50]
-                c["messages"].append(msg)
-                self._persist()
-                return True
-        return False
+        with self._lock:
+            msg = {"role": role, "content": content}
+            if references:
+                msg["references"] = references
+            for c in self._convs:
+                if c["id"] == conv_id:
+                    # 自动生成标题（首条用户消息）
+                    if not c.get("title") and role == "user":
+                        c["title"] = content[:50]
+                    c["messages"].append(msg)
+                    self._persist()
+                    return True
+            return False
 
     def get(self, conv_id):
-        for c in self._convs:
-            if c["id"] == conv_id:
-                return c
-        return None
+        with self._lock:
+            for c in self._convs:
+                if c["id"] == conv_id:
+                    return c
+            return None
