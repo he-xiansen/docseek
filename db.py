@@ -69,6 +69,7 @@ def insert_chunks(kb_id, doc_id, chunks, vectors):
     for i, (chunk, vec) in enumerate(zip(chunks, vectors)):
         rows.append({
             "id": f"{doc_id}_{i}",
+            "doc_id": doc_id,
             "chunk_text": chunk,
             "vector": vec,
             "chunk_index": i,
