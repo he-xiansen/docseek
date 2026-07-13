@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>docseek · 文档智能检索与对话</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--claude-background);
+    --color-foreground: var(--claude-foreground);
+    --color-card: var(--claude-card);
+    --color-card-foreground: var(--claude-card-foreground);
+    --color-popover: var(--claude-popover);
+    --color-popover-foreground: var(--claude-popover-foreground);
+    --color-primary: var(--claude-primary);
+    --color-primary-foreground: var(--claude-primary-foreground);
+    --color-secondary: var(--claude-secondary);
+    --color-secondary-foreground: var(--claude-secondary-foreground);
+    --color-muted: var(--claude-muted);
+    --color-muted-foreground: var(--claude-muted-foreground);
+    --color-accent: var(--claude-accent);
+    --color-accent-foreground: var(--claude-accent-foreground);
+    --color-destructive: var(--claude-destructive);
+    --color-destructive-foreground: var(--claude-destructive-foreground);
+    --color-border: var(--claude-border);
+    --color-input: var(--claude-input);
+    --color-ring: var(--claude-ring);
+    --color-chart-1: var(--claude-chart-1);
+    --color-chart-2: var(--claude-chart-2);
+    --color-chart-3: var(--claude-chart-3);
+    --color-chart-4: var(--claude-chart-4);
+    --color-chart-5: var(--claude-chart-5);
+    --color-sidebar: var(--claude-sidebar);
+    --color-sidebar-foreground: var(--claude-sidebar-foreground);
+    --color-sidebar-primary: var(--claude-sidebar-primary);
+    --color-sidebar-primary-foreground: var(--claude-sidebar-primary-foreground);
+    --color-sidebar-accent: var(--claude-sidebar-accent);
+    --color-sidebar-accent-foreground: var(--claude-sidebar-accent-foreground);
+  }
+  @layer base {
+    body { background: var(--claude-background); color: var(--claude-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      [x-cloak] { display: none !important; }
+    </style>
+    <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <script defer src="/static/js/app.js"></script>
+</head>
+<body class="min-h-screen antialiased" style="font-family:var(--font-sans);" x-data="docseekApp()" x-init="init()">
+    <!-- Page Shell -->
+    <div class="grid min-h-screen" style="grid-template-columns: 288px minmax(0, 1fr);">
+
+        <!-- Sidebar -->
+        <aside class="flex flex-col gap-6 p-7 overflow-y-auto sticky top-0 h-screen" style="background:var(--claude-sidebar);border-right:1px solid var(--claude-border);">
+
+            <!-- Brand -->
+            <div class="flex gap-3.5 items-start">
+                <div class="w-12 h-12 rounded-[14px] flex items-center justify-center shrink-0" style="background:var(--claude-primary);color:var(--claude-primary-foreground);">
+                    <span data-icon class="w-6 h-6" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
+                </div>
+                <div class="min-w-0">
+                    <p class="m-0 text-[11px] tracking-[0.14em] uppercase" style="color:var(--claude-muted-foreground);">本地文档工作台</p>
+                    <p class="m-0 text-2xl leading-[1.18] font-semibold truncate" style="font-family:var(--font-display);color:var(--claude-card-foreground);">docseek 文档助手</p>
+                    <p class="m-0 mt-1.5 text-sm truncate" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);">离线检索、安静问答、贴近阅读的桌面体验。</p>
+                </div>
+            </div>
+
+            <!-- Nav Group -->
+            <div class="flex flex-col gap-2" aria-label="主导航">
+                <p class="m-0 text-[11px] tracking-[0.14em] uppercase font-semibold px-3.5 mb-1" style="color:var(--claude-muted-foreground);">导航</p>
+                <div class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-xl font-medium text-sm truncate" style="background:var(--claude-sidebar-accent);color:var(--claude-sidebar-accent-foreground);" aria-current="page">
+                    <span data-icon class="w-4 h-4 shrink-0" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/message-circle-more.svg');mask-image:url('/static/icons/dl_builtin_claude/message-circle-more.svg');"></span>
+                    <span>主对话页</span>
+                </div>
+            </div>
+
+            <!-- KB Section Accordion -->
+            <details class="flex flex-col gap-2" open>
+                <summary class="cursor-pointer list-none text-[11px] tracking-[0.14em] uppercase font-semibold px-3.5 mb-2 flex items-center justify-between" style="color:var(--claude-muted-foreground);">
+                    <span>知识库</span>
+                    <button type="button" @click.prevent="showKbModal = true" class="inline-flex items-center justify-center w-6 h-6 rounded-lg transition-colors" style="background:var(--claude-primary);color:var(--claude-primary-foreground);" title="新建知识库">
+                        <span data-icon class="w-3.5 h-3.5" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-plus.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-plus.svg');"></span>
+                    </button>
+                </summary>
+                <div class="flex flex-col gap-2 mt-1">
+                    <template x-for="kb in kbList" :key="kb.id">
+                        <div class="p-3.5 rounded-2xl border cursor-pointer transition-colors group"
+                             :style="currentKb.id === kb.id
+                                 ? 'background:var(--claude-muted);border-color:var(--claude-border);'
+                                 : 'background:var(--claude-card);border-color:var(--claude-border);'"
+                             @click="selectKb(kb.id)">
+                            <div class="flex items-center justify-between gap-2 min-w-0">
+                                <p class="m-0 text-sm font-medium truncate" style="color:var(--claude-card-foreground);" x-text="kb.name"></p>
+                                <button type="button"
+                                        @click.stop="deleteKb(kb.id)"
+                                        class="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center w-5 h-5 rounded"
+                                        style="color:var(--claude-destructive);"
+                                        title="删除知识库">
+                                    <span data-icon class="w-3.5 h-3.5" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');"></span>
+                                </button>
+                            </div>
+                            <p class="m-0 mt-1.5 text-[13px] leading-[1.5] truncate" style="color:var(--claude-muted-foreground);"
+                               x-text="currentKb.id === kb.id ? '当前库 · ' + (kb.doc_count || 0) + ' 个向量块' : (kb.doc_count || 0) + ' 个向量块'"></p>
+                        </div>
+                    </template>
+                    <p x-show="kbList.length === 0" class="m-0 text-[12px] text-center py-2" style="color:var(--claude-muted-foreground);">暂无知识库，点击 + 创建</p>
+                </div>
+            </details>
+
+            <!-- Document Section Accordion -->
+            <details class="flex flex-col gap-2" open>
+                <summary class="cursor-pointer list-none text-[11px] tracking-[0.14em] uppercase font-semibold px-3.5 mb-2" style="color:var(--claude-muted-foreground);">文档</summary>
+                <div class="flex flex-col gap-2 mt-1">
+                    <button class="btn secondary w-full min-h-[40px] text-xs" type="button" style="font-size:13px;"
+                            @click="$refs.fileInput.click()"
+                            :disabled="!currentKb.id"
+                            :style="!currentKb.id ? 'opacity:0.5;cursor:not-allowed;' : ''">
+                        <span data-icon class="w-4 h-4" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
+                        上传文档
+                    </button>
+                    <input type="file" x-ref="fileInput" @change="uploadFiles($event)" multiple
+                           accept=".pdf,.docx,.txt,.md" class="hidden">
+                    <template x-for="doc in documents" :key="doc.id">
+                        <div class="p-3.5 rounded-2xl border group" style="background:var(--claude-card);border-color:var(--claude-border);">
+                            <div class="flex items-center justify-between gap-2 min-w-0">
+                                <p class="m-0 text-sm font-medium truncate" style="color:var(--claude-card-foreground);" x-text="doc.filename"></p>
+                                <button type="button"
+                                        @click="deleteDoc(doc.id)"
+                                        class="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center w-5 h-5 rounded"
+                                        style="color:var(--claude-destructive);"
+                                        title="删除文档">
+                                    <span data-icon class="w-3.5 h-3.5" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');"></span>
+                                </button>
+                            </div>
+                            <p class="m-0 mt-1.5 text-[13px] leading-[1.5] truncate" style="color:var(--claude-muted-foreground);"
+                               x-text="(doc.size / 1024 / 1024).toFixed(1) + ' MB · ' + (
+                                   doc.status === 'done' ? '已索引' :
+                                   doc.status === 'indexing' ? '索引中…' :
+                                   doc.status === 'waiting' ? '队列中' :
+                                   doc.status === 'failed' ? '索引失败' : doc.status
+                               )"></p>
+                        </div>
+                    </template>
+                    <p x-show="currentKb.id && documents.length === 0" class="m-0 text-[12px] text-center py-2" style="color:var(--claude-muted-foreground);">暂无文档，请上传</p>
+                    <p x-show="!currentKb.id" class="m-0 text-[12px] text-center py-2" style="color:var(--claude-muted-foreground);">请先选择知识库</p>
+                    <p x-show="documents.length > 0" class="m-0 text-[12px] text-center" style="color:var(--claude-muted-foreground);">共 <span x-text="documents.length"></span> 份文档</p>
+                </div>
+            </details>
+
+            <!-- History Section Accordion -->
+            <details class="flex flex-col gap-2">
+                <summary class="cursor-pointer list-none text-[11px] tracking-[0.14em] uppercase font-semibold px-3.5 mb-2" style="color:var(--claude-muted-foreground);">历史对话</summary>
+                <div class="flex flex-col gap-2 mt-1">
+                    <template x-for="conv in conversations" :key="conv.id">
+                        <div class="p-3.5 rounded-2xl border cursor-pointer transition-colors group"
+                             :style="currentConv && currentConv.id === conv.id
+                                 ? 'background:var(--claude-muted);border-color:var(--claude-border);'
+                                 : 'background:var(--claude-card);border-color:var(--claude-border);'"
+                             @click="selectConv(conv.id)">
+                            <div class="flex items-center justify-between gap-2 min-w-0">
+                                <p class="m-0 text-sm font-medium truncate" style="color:var(--claude-card-foreground);" x-text="conv.title"></p>
+                                <button type="button"
+                                        @click.stop="deleteConv(conv.id)"
+                                        class="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center justify-center w-5 h-5 rounded"
+                                        style="color:var(--claude-destructive);"
+                                        title="删除对话">
+                                    <span data-icon class="w-3.5 h-3.5" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');mask-image:url('/static/icons/dl_builtin_claude/trash-2.svg');"></span>
+                                </button>
+                            </div>
+                            <p class="m-0 mt-1.5 text-[13px] leading-[1.5] truncate" style="color:var(--claude-muted-foreground);"
+                               x-text="new Date(conv.created_at).toLocaleString('zh-CN', {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})"></p>
+                        </div>
+                    </template>
+                    <p x-show="conversations.length === 0" class="m-0 text-[12px] text-center py-2" style="color:var(--claude-muted-foreground);">暂无对话</p>
+                </div>
+            </details>
+
+            <!-- Sidebar Note -->
+            <div class="p-4 rounded-[18px] border" style="background:var(--claude-card);border-color:var(--claude-border);">
+                <p class="m-0 text-[11px] tracking-[0.14em] uppercase" style="color:var(--claude-muted-foreground);">运行形态</p>
+                <p class="m-0 mt-2 text-sm" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);">单用户、本地部署、内网 API 驱动。问答过程保留引用与上下文，适合阅读优先的企业场景。</p>
+            </div>
+
+            <!-- Tools Area -->
+            <div class="flex gap-2.5 mt-1">
+                <a href="/settings" class="flex items-center gap-2 justify-center min-h-[40px] px-3.5 rounded-[12px] text-sm font-medium whitespace-nowrap transition-colors duration-160 flex-1 no-underline" style="background:var(--claude-primary);color:var(--claude-primary-foreground);">
+                    <span data-icon class="w-4 h-4 shrink-0" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');"></span>
+                    设置
+                </a>
+                <a href="/about" class="flex items-center gap-2 justify-center min-h-[40px] px-3.5 rounded-[12px] text-sm font-medium whitespace-nowrap transition-colors duration-160 flex-1 no-underline" style="background:var(--claude-muted);color:var(--claude-muted-foreground);">
+                    <span data-icon class="w-4 h-4 shrink-0" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
+                    关于
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="flex flex-col min-w-0">
+
+            <!-- Topbar -->
+            <header class="flex justify-between items-center gap-4 px-7 py-5 border-b sticky top-0 z-10" style="background:var(--claude-background);border-color:var(--claude-border);">
+                <div class="flex flex-wrap gap-2.5 items-center">
+                    <span class="inline-flex items-center gap-2 min-h-[36px] px-3.5 rounded-xl border text-[13px] whitespace-nowrap"
+                          :style="apiConnected
+                              ? 'background:var(--claude-card);border-color:var(--claude-border);color:var(--claude-card-foreground);'
+                              : 'background:var(--claude-muted);border-color:var(--claude-border);color:var(--claude-muted-foreground);'">
+                        <span data-icon class="w-4 h-4"
+                              :style="apiConnected
+                                  ? '-webkit-mask-image:url(\'/static/icons/dl_builtin_claude/check.svg\');mask-image:url(\'/static/icons/dl_builtin_claude/check.svg\');'
+                                  : '-webkit-mask-image:url(\'/static/icons/dl_builtin_claude/circle-alert.svg\');mask-image:url(\'/static/icons/dl_builtin_claude/circle-alert.svg\');'"></span>
+                        <span x-text="apiConnected ? 'API 已连接 · ' + apiMessage : 'API 未连接 · ' + apiMessage"></span>
+                        <span x-show="indexingCount > 0" x-text="' · 索引中 ' + indexingCount + ' 份'"></span>
+                    </span>
+                    <span class="inline-flex items-center gap-2 min-h-[36px] px-3.5 rounded-xl border text-[13px] whitespace-nowrap" style="background:var(--claude-muted);border-color:var(--claude-border);color:var(--claude-muted-foreground);">桌面端本地知识库</span>
+                </div>
+                <div class="flex gap-2.5 items-center">
+                    <a href="/settings" class="btn secondary no-underline" style="min-height:40px;font-size:13px;">检查配置</a>
+                    <button class="btn primary" type="button" style="min-height:40px;font-size:13px;"
+                            @click="newConversation()"
+                            :disabled="!currentKb.id"
+                            :style="!currentKb.id ? 'opacity:0.5;cursor:not-allowed;' : ''">
+                        <span data-icon class="w-4 h-4" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-plus.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-plus.svg');"></span>
+                        新建对话
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex flex-col flex-1 min-h-0 p-7 gap-5">
+
+                <!-- Conversation Area -->
+                <div class="flex flex-col flex-1 min-h-0 gap-4 p-5 rounded-[20px] border" style="background:var(--claude-background);border-color:var(--claude-border);">
+                    <!-- Thread Header -->
+                    <div class="flex justify-between items-start gap-3 flex-wrap">
+                        <div class="min-w-0">
+                            <h2 class="m-0 text-2xl leading-[1.2] font-semibold" style="font-family:var(--font-display);color:var(--claude-card-foreground);">主线程</h2>
+                            <p class="m-0 mt-1.5 text-sm truncate" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);"
+                               x-text="currentKb.id ? '当前库：' + currentKb.name + ' · 引用来源在回答后保持可追溯' : '请先在左侧选择知识库开始对话'"></p>
+                        </div>
+                        <div class="flex gap-2.5 items-center flex-wrap">
+                            <span class="badge filled" x-text="apiConnected ? 'API 已连' : 'API 断开'"></span>
+                            <span class="badge muted" x-show="currentKb.id" x-text="currentKb.name"></span>
+                            <span class="badge outline" x-show="currentReferences.length > 0" x-text="'引用 ' + currentReferences.length + ' 处'"></span>
+                        </div>
+                    </div>
+
+                    <!-- Message List -->
+                    <div class="flex flex-col gap-3.5 overflow-y-auto flex-1 min-h-0" data-component="chat-bubble">
+                        <!-- Empty State -->
+                        <div x-show="messages.length === 0" class="flex flex-col items-center justify-center flex-1 gap-3 py-12">
+                            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:var(--claude-muted);">
+                                <span data-icon class="w-7 h-7" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/message-circle-more.svg');mask-image:url('/static/icons/dl_builtin_claude/message-circle-more.svg');color:var(--claude-muted-foreground);"></span>
+                            </div>
+                            <p class="m-0 text-sm" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);"
+                               x-text="currentKb.id ? '输入问题开始对话' : '请先选择知识库'"></p>
+                        </div>
+
+                        <!-- Messages -->
+                        <template x-for="(msg, idx) in messages" :key="idx">
+                            <div :class="msg.role === 'user'
+                                ? 'self-end max-w-[82%] rounded-[20px] rounded-br-[8px] p-3.5 px-4 min-w-0'
+                                : 'self-start max-w-[82%] rounded-[20px] rounded-bl-[8px] p-3.5 px-4 min-w-0 border'"
+                                 :style="msg.role === 'user'
+                                     ? 'background:var(--claude-primary);color:var(--claude-primary-foreground);'
+                                     : 'background:var(--claude-card);border-color:var(--claude-border);color:var(--claude-foreground);'">
+
+                                <!-- Message Header -->
+                                <p class="m-0 text-[11px] tracking-[0.02em]"
+                                   :style="msg.role === 'user' ? 'font-family:var(--font-sans);opacity:0.8;' : 'color:var(--claude-muted-foreground);font-family:var(--font-sans);'"
+                                   x-text="msg.role === 'user' ? '你' : 'docseek' + (idx === messages.length - 1 && isStreaming && msg.role === 'assistant' && !msg.content ? ' · 正在生成' : '')"></p>
+
+                                <!-- Message Content -->
+                                <p x-show="msg.content" class="m-0 mt-2.5 text-sm leading-[1.85]"
+                                   style="font-family:var(--font-serif);"
+                                   :style="msg.role === 'assistant' ? 'color:var(--claude-card-foreground);' : ''"
+                                   x-text="msg.content"></p>
+
+                                <!-- Streaming Indicator -->
+                                <p x-show="msg.role === 'assistant' && !msg.content" class="m-0 mt-2.5 text-sm leading-[1.85]"
+                                   style="font-family:var(--font-serif);color:var(--claude-muted-foreground);">
+                                    正在生成…
+                                </p>
+
+                                <!-- References (Assistant only) -->
+                                <template x-if="msg.role === 'assistant' && msg.references && msg.references.length > 0">
+                                    <div class="mt-3 p-3 rounded-2xl border" style="background:var(--claude-background);border-color:var(--claude-border);">
+                                        <p class="m-0 text-sm font-medium" style="color:var(--claude-card-foreground);">引用原文</p>
+                                        <template x-for="(ref, ri) in msg.references" :key="ri">
+                                            <p class="m-0 mt-1.5 text-[13px] leading-[1.5]" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);" x-text="'「' + ref.chunk_text + '」'"></p>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Streaming Badges -->
+                                <div x-show="idx === messages.length - 1 && isStreaming && msg.role === 'assistant'" class="flex gap-2.5 items-center flex-wrap mt-3">
+                                    <span class="badge muted" style="min-height:28px;padding:0 10px;font-size:11px;">流式输出中</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Reference Strip -->
+                <div class="flex items-center gap-3 p-3.5 px-4 rounded-2xl border overflow-x-auto"
+                     style="background:var(--claude-muted);border-color:var(--claude-border);"
+                     x-show="currentReferences.length > 0"
+                     x-cloak>
+                    <span class="text-[11px] tracking-[0.14em] uppercase font-semibold shrink-0" style="color:var(--claude-muted-foreground);">引用来源</span>
+                    <div class="flex gap-2.5 items-center flex-nowrap overflow-x-auto min-w-0">
+                        <template x-for="(ref, idx) in currentReferences" :key="idx">
+                            <span class="inline-flex items-center gap-1.5 min-h-[30px] px-3 rounded-xl border text-[13px] whitespace-nowrap shrink-0"
+                                  style="background:var(--claude-card);border-color:var(--claude-border);color:var(--claude-card-foreground);">
+                                <span data-icon class="w-3.5 h-3.5" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/file.svg');mask-image:url('/static/icons/dl_builtin_claude/file.svg');"></span>
+                                <span x-text="ref.chunk_text ? ref.chunk_text.substring(0, 30) + '…' : '引用 ' + (idx + 1)"></span>
+                            </span>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Composer Area -->
+                <div class="flex flex-col gap-3.5 p-5 rounded-[20px] border" style="background:var(--claude-background);border-color:var(--claude-border);">
+                    <div class="flex justify-between items-start gap-3 flex-wrap">
+                        <div class="min-w-0">
+                            <h2 class="m-0 text-2xl leading-[1.2] font-semibold" style="font-family:var(--font-display);color:var(--claude-card-foreground);">输入区</h2>
+                            <p class="m-0 mt-1.5 text-sm truncate" style="color:var(--claude-muted-foreground);font-family:var(--font-serif);">继续追问、切换语气或终止当前生成，都在这里完成。</p>
+                        </div>
+                        <div class="flex gap-2.5 items-center flex-wrap">
+                            <span class="badge muted" x-show="currentKb.id" x-text="'知识库：' + currentKb.name"></span>
+                            <span class="badge outline" x-text="apiConnected ? 'API 稳定' : 'API 异常'"></span>
+                        </div>
+                    </div>
+                    <!-- Textarea -->
+                    <label class="flex flex-col gap-2">
+                        <span class="text-[11px] tracking-[0.14em] uppercase font-semibold" style="color:var(--claude-muted-foreground);">本轮提问</span>
+                        <textarea x-model="inputValue"
+                                  @keydown="handleKeydown($event)"
+                                  placeholder="输入问题，Enter 发送，Shift+Enter 换行…"
+                                  class="w-full min-h-[100px] resize-y border-0 bg-transparent p-0 outline-none text-sm"
+                                  style="line-height:1.8;font-family:var(--font-serif);color:var(--claude-card-foreground);"></textarea>
+                    </label>
+                    <!-- Composer Bar -->
+                    <div class="flex justify-between items-center gap-3 flex-wrap p-3 rounded-[20px] border" style="background:var(--claude-muted);border-color:var(--claude-border);">
+                        <div class="flex gap-2.5 items-center flex-wrap">
+                            <span class="badge muted" style="min-height:28px;padding:0 10px;font-size:11px;" x-show="currentKb.id" x-text="'知识库：' + currentKb.name"></span>
+                            <span class="badge outline" style="min-height:28px;padding:0 10px;font-size:11px;" x-text="apiConnected ? 'API 稳定' : 'API 异常'"></span>
+                        </div>
+                        <div class="flex gap-2.5 items-center">
+                            <button class="btn secondary" type="button" style="min-height:40px;font-size:13px;"
+                                    @click="stopStreaming()"
+                                    x-show="isStreaming"
+                                    x-cloak>停止生成</button>
+                            <button class="btn primary" type="button" style="min-height:40px;font-size:13px;"
+                                    @click="sendMessage()"
+                                    :disabled="isStreaming || !inputValue.trim() || !currentKb.id">
+                                <span data-icon class="w-4 h-4" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/send-horizontal.svg');mask-image:url('/static/icons/dl_builtin_claude/send-horizontal.svg');"></span>
+                                发送
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- KB Creation Modal -->
+    <div x-show="showKbModal"
+         @click.self="showKbModal = false"
+         @keydown.escape.window="showKbModal = false"
+         class="fixed inset-0 z-50 flex items-center justify-center"
+         style="background:rgba(0,0,0,0.4);"
+         x-cloak>
+        <div class="p-6 rounded-[20px] border" style="background:var(--claude-popover);border-color:var(--claude-border);min-width:360px;max-width:90vw;">
+            <h3 class="m-0 mb-4 text-lg font-semibold" style="font-family:var(--font-display);color:var(--claude-card-foreground);">新建知识库</h3>
+            <input type="text"
+                   x-model="newKbName"
+                   @keydown.enter="createKb()"
+                   placeholder="输入知识库名称"
+                   class="w-full min-h-[40px] px-3.5 rounded-xl border text-sm outline-none"
+                   style="background:var(--claude-background);border-color:var(--claude-border);color:var(--claude-foreground);">
+            <div class="flex gap-2.5 justify-end mt-4">
+                <button class="btn secondary" type="button" @click="showKbModal = false" style="min-height:40px;font-size:13px;">取消</button>
+                <button class="btn primary" type="button" @click="createKb()" :disabled="!newKbName.trim()" style="min-height:40px;font-size:13px;">创建</button>
+            </div>
+        </div>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
