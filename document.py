@@ -2,13 +2,17 @@
 import os
 import uuid
 import json
+import threading
+from datetime import datetime
 from pathlib import Path
 
 UPLOAD_DIR = Path(__file__).parent / "data" / "uploads"
 META_FILE = Path(__file__).parent / "data" / "documents.json"
 
-ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
+ALLOWED_EXTENSIONS = [".pdf", ".docx", ".txt", ".md"]
 MAX_FILE_SIZE = 50 * 1024 * 1024  # 50MB
+
+_meta_lock = threading.RLock()
 
 
 def _ensure_dirs():
@@ -17,14 +21,19 @@ def _ensure_dirs():
 
 def _load_meta():
     if META_FILE.exists():
-        with open(META_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(META_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            return {}
     return {}
 
 
 def _save_meta(meta):
-    with open(META_FILE, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
+    with _meta_lock:
+        META_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(META_FILE, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
 
 
 def validate_file(filename, filesize):
@@ -54,7 +63,6 @@ def upload(file_storage, kb_id):
     save_path = UPLOAD_DIR / saved_name
     file_storage.save(str(save_path))
 
-    from datetime import datetime
     doc = {
         "id": doc_id,
         "kb_id": kb_id,
@@ -66,9 +74,10 @@ def upload(file_storage, kb_id):
         "uploaded_at": datetime.now().isoformat(),
     }
 
-    meta = _load_meta()
-    meta[doc_id] = doc
-    _save_meta(meta)
+    with _meta_lock:
+        meta = _load_meta()
+        meta[doc_id] = doc
+        _save_meta(meta)
 
     return doc
 
@@ -77,7 +86,7 @@ def list_docs(kb_id):
     """列出指定知识库的文档"""
     meta = _load_meta()
     docs = [d for d in meta.values() if d["kb_id"] == kb_id]
-    # 更新时间倒序
+    # 上传时间倒序
     docs.sort(key=lambda d: d["uploaded_at"], reverse=True)
     return docs
 
@@ -90,23 +99,27 @@ def get_doc(doc_id):
 
 def update_doc_status(doc_id, status, error=""):
     """更新文档索引状态"""
-    meta = _load_meta()
-    if doc_id in meta:
-        meta[doc_id]["status"] = status
-        meta[doc_id]["error"] = error
-        _save_meta(meta)
-    return True
+    with _meta_lock:
+        meta = _load_meta()
+        if doc_id in meta:
+            meta[doc_id]["status"] = status
+            meta[doc_id]["error"] = error
+            _save_meta(meta)
+            return True
+        return False
 
 
 def delete_doc(doc_id):
     """删除文档及其文件"""
-    meta = _load_meta()
-    if doc_id in meta:
-        doc = meta[doc_id]
-        # 删除物理文件
-        filepath = doc.get("filepath", "")
-        if filepath and os.path.exists(filepath):
-            os.remove(filepath)
-        del meta[doc_id]
-        _save_meta(meta)
-    return True
+    with _meta_lock:
+        meta = _load_meta()
+        if doc_id in meta:
+            doc = meta[doc_id]
+            # 删除物理文件
+            filepath = doc.get("filepath", "")
+            if filepath and os.path.exists(filepath):
+                os.remove(filepath)
+            del meta[doc_id]
+            _save_meta(meta)
+            return True
+        return False
