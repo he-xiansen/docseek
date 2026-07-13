@@ -1,6 +1,5 @@
 """配置管理：读写 config.json，连接测试"""
 import json
-import os
 from pathlib import Path
 
 import httpx
@@ -19,8 +18,11 @@ DEFAULT_CONFIG = {
 def load_config():
     """加载配置，文件不存在时返回默认配置"""
     if CONFIG_FILE.exists():
-        with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-            cfg = json.load(f)
+        try:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+                cfg = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            cfg = {}
         # 补齐缺失的默认字段
         for k, v in DEFAULT_CONFIG.items():
             if k not in cfg:
@@ -71,11 +73,13 @@ def test_connection(cfg=None):
                     headers=headers,
                     timeout=10.0,
                 )
+                if resp2.status_code == 401:
+                    return False, "API Key 无效 (401)", None
                 if resp2.status_code in (200, 400):  # 400 表示模型名可能不对但 API 可达
                     return True, "已连接（模型接口可达）", None
                 return False, f"API 不可达 ({resp2.status_code})", None
             except Exception:
-                return False, f"API 不可达 ({resp.status_code})", None
+                return False, f"API 不可达（/models 返回 {resp.status_code}，/embeddings 请求失败）", None
     except httpx.ConnectError:
         return False, "无法连接到 API 地址", None
     except httpx.TimeoutException:
