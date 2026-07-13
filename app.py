@@ -7,7 +7,7 @@ from flask import (
 
 from config import load_config, save_config, test_connection
 from db import create_kb, delete_kb, list_kb, delete_doc_chunks
-from document import upload, list_docs, delete_doc, update_doc_status
+from document import upload, list_docs, delete_doc, get_doc
 from indexing import start_indexing
 from rag import chat, stop_chat, ConversationManager
 
@@ -44,7 +44,7 @@ def api_get_config():
 
 @app.route("/api/config", methods=["POST"])
 def api_save_config():
-    cfg = request.get_json()
+    cfg = request.get_json(silent=True)
     if not cfg:
         return jsonify({"ok": False, "error": "配置数据为空"}), 400
     # 如果 API Key 未修改（仍为脱敏值），保留原有 Key
@@ -52,6 +52,9 @@ def api_save_config():
         old_cfg = load_config()
         cfg["api_key"] = old_cfg.get("api_key", "")
     save_config(cfg)
+    # 返回时脱敏
+    if cfg.get("api_key"):
+        cfg["api_key"] = cfg["api_key"][:8] + "****" if len(cfg["api_key"]) > 8 else "****"
     return jsonify({"ok": True, "data": cfg})
 
 
@@ -72,7 +75,7 @@ def api_list_kb():
 
 @app.route("/api/kb", methods=["POST"])
 def api_create_kb():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     name = data.get("name", "").strip()
     if not name:
         return jsonify({"ok": False, "error": "知识库名称不能为空"}), 400
@@ -121,7 +124,6 @@ def api_upload_docs():
 
 @app.route("/api/documents/<doc_id>", methods=["DELETE"])
 def api_delete_doc(doc_id):
-    from document import get_doc
     doc = get_doc(doc_id)
     if doc:
         kb_id = doc.get("kb_id", "")
@@ -144,7 +146,7 @@ def api_list_conversations():
 
 @app.route("/api/conversations", methods=["POST"])
 def api_create_conversation():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     kb_id = data.get("kb_id", "")
     title = data.get("title", "新对话")
     if not kb_id:
@@ -169,7 +171,7 @@ def api_get_messages(conv_id):
 
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     conversation_id = data.get("conversation_id", "")
     kb_id = data.get("kb_id", "")
     message = (data.get("message", "") or "").strip()
@@ -201,7 +203,7 @@ def api_chat():
                     if not full_answer and event["data"]:
                         full_answer = event["data"]
                 elif event["type"] == "error":
-                    yield f"data: {json.dumps({'type': 'error', 'data': event['data']}, ensure_ascii=False)}\n\n"
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
                     return
 
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
@@ -218,6 +220,8 @@ def api_chat():
 
         except GeneratorExit:
             pass
+        except Exception as e:
+            yield f"data: {json.dumps({'type': 'error', 'data': f'服务器内部错误: {str(e)}'}, ensure_ascii=False)}\n\n"
 
     return Response(
         stream_with_context(generate()),
