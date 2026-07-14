@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>docseek · 文档智能检索与对话</title>
     <link rel="stylesheet" href="/static/css/app.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
-    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <script src="/static/js/tailwind.js"></script>
     <style type="text/tailwindcss">
   @theme inline {
     --color-background: var(--claude-background);
@@ -49,7 +48,7 @@
     <style>
       [x-cloak] { display: none !important; }
     </style>
-    <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <script defer src="/static/js/alpine.min.js"></script>
     <script defer src="/static/js/app.js"></script>
 </head>
 <body class="min-h-screen antialiased" style="font-family:var(--font-sans);" x-data="docseekApp()" x-init="init()">
@@ -390,6 +389,5 @@
         </div>
     </div>
 
-    <script>lucide.createIcons();</script>
 </body>
 </html>
