@@ -265,3 +265,70 @@ function docseekApp() {
         },
     };
 }
+
+function settingsPage() {
+    return {
+        config: {
+            api_base_url: '',
+            api_key: '',
+            embedding_model: 'doubao-embedding-vision',
+            chat_model: 'deepseek-v4-pro',
+            history_turns: 5,
+        },
+        testResult: '',
+        testOk: null,
+
+        async init() {
+            await this.loadConfig();
+        },
+
+        async loadConfig() {
+            try {
+                const res = await fetch('/api/config');
+                const data = await res.json();
+                if (data.ok) this.config = data.data;
+            } catch (e) { console.error('loadConfig:', e); }
+        },
+
+        async save() {
+            try {
+                const res = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.config),
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    alert('配置已保存');
+                } else {
+                    alert('保存失败: ' + (data.error || '未知错误'));
+                }
+            } catch (e) {
+                alert('保存失败: ' + e.message);
+            }
+        },
+
+        async testConnection() {
+            this.testResult = '正在测试...';
+            this.testOk = null;
+            try {
+                const res = await fetch('/api/config/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.config),
+                });
+                const data = await res.json();
+                if (data.ok && data.data) {
+                    this.testResult = data.data.message;
+                    this.testOk = true;
+                } else {
+                    this.testResult = data.data ? data.data.message : '测试失败';
+                    this.testOk = false;
+                }
+            } catch (e) {
+                this.testResult = '测试失败: ' + e.message;
+                this.testOk = false;
+            }
+        },
+    };
+}

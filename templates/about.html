@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>docseek · 关于页</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar" style="display:flex;flex-direction:column;gap:24px;overflow-y:auto;position:sticky;top:0;height:100vh;">
+
+      <div class="brand" style="display:flex;gap:14px;align-items:flex-start;">
+        <div class="brand-mark" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--claude-primary);color:var(--claude-primary-foreground);">
+          <span class="icon" aria-hidden="true" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
+        </div>
+        <div style="min-width:0;">
+          <p class="brand-kicker">本地文档工作台</p>
+          <p class="brand-title">docseek 文档助手</p>
+          <p class="brand-copy">离线检索、安静问答、贴近阅读的桌面体验。</p>
+        </div>
+      </div>
+
+      <div class="nav-group" aria-label="主导航" style="display:flex;flex-direction:column;gap:8px;">
+        <p class="section-kicker" style="margin-bottom:4px;">导航</p>
+        <div class="nav-item is-active" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;background:var(--claude-sidebar-accent);color:var(--claude-sidebar-accent-foreground);" aria-current="page">
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
+          <span>关于页</span>
+        </div>
+      </div>
+
+      <div class="sidebar-note">
+        <p class="eyebrow">运行形态</p>
+        <p class="brand-copy">单用户、本地部署、内网 API 驱动。问答过程保留引用与上下文，适合阅读优先的企业场景。</p>
+      </div>
+
+      <!-- Tools Area -->
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <button onclick="location.href='/settings'" type="button" style="flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;white-space:nowrap;border:0;cursor:pointer;background:var(--claude-muted);color:var(--claude-muted-foreground);">
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');"></span>
+          设置
+        </button>
+        <button onclick="location.href='/about'" type="button" style="flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;white-space:nowrap;border:0;cursor:pointer;background:var(--claude-muted);color:var(--claude-muted-foreground);">
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
+          关于
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="status-row">
+          <span class="pill">
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
+            本地优先 · 无外部运行时脚本
+          </span>
+          <span class="mini-pill">适合内网文档问答与制度检索</span>
+        </div>
+        <div class="top-actions">
+          <button class="button-secondary" type="button" onclick="location.href='/settings'">
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');"></span>
+            返回设置
+          </button>
+          <button class="button-primary" type="button" onclick="location.href='/'">
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/arrow-right.svg');mask-image:url('/static/icons/dl_builtin_claude/arrow-right.svg');"></span>
+            进入工作台
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="frame">
+          <section class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">关于 docseek</p>
+              <h1>像一页安静的产品说明册，解释它为何适合本地文档问答。</h1>
+              <p>docseek 面向单团队、单部门或小范围内网使用场景。它把上传、索引、问答和引用回溯收拢在一个温和克制的界面里，让使用者把注意力放回文档本身，而不是复杂的系统操作。</p>
+            </div>
+            <aside class="hero-proof">
+              <p class="eyebrow">部署印象</p>
+              <strong>轻量、可信、易于交接</strong>
+              <p class="body-copy">不追求营销感的"全能平台"，而是聚焦本地资料检索和引用式回答，适合制度、合同、手册、售后案例等阅读优先场景。</p>
+              <div class="pill-row">
+                <span class="mini-pill">单机部署</span>
+                <span class="mini-pill">本地保存</span>
+                <span class="mini-pill">引用可追溯</span>
+              </div>
+            </aside>
+          </section>
+
+          <section class="layout">
+            <div class="card">
+              <div>
+                <h2>产品定位</h2>
+                <p class="body-copy">它不是一个张扬的门户，而是一张贴近阅读桌面的工作纸面。</p>
+              </div>
+              <div class="point-list">
+                <div class="point">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/star.svg');mask-image:url('/static/icons/dl_builtin_claude/star.svg');"></span>
+                  <div>
+                    <strong>离线检索</strong>
+                    <p class="promise-copy">上传后的文档会在本地建立索引，不要求把文件发往外部平台。</p>
+                  </div>
+                </div>
+                <div class="point">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/file.svg');mask-image:url('/static/icons/dl_builtin_claude/file.svg');"></span>
+                  <div>
+                    <strong>引用问答</strong>
+                    <p class="promise-copy">每次回答尽量带出来源文档与条款位置，便于回看与继续追问。</p>
+                  </div>
+                </div>
+                <div class="point">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/heart.svg');mask-image:url('/static/icons/dl_builtin_claude/heart.svg');"></span>
+                  <div>
+                    <strong>克制表达</strong>
+                    <p class="promise-copy">视觉上保持温暖纸感和陶土色单强调，语气上强调可信与可解释。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div>
+                <h2>硬件门槛</h2>
+                <p class="body-copy">为"可以落地"而设计，而不是只在演示环境里好看。</p>
+              </div>
+              <div class="metric-grid">
+                <div class="metric">
+                  <span class="eyebrow">CPU</span>
+                  <strong>8 核以上</strong>
+                  <p class="promise-copy">适合索引与并发问答</p>
+                </div>
+                <div class="metric">
+                  <span class="eyebrow">内存</span>
+                  <strong>16 GB+</strong>
+                  <p class="promise-copy">适配中型文档库</p>
+                </div>
+                <div class="metric">
+                  <span class="eyebrow">磁盘</span>
+                  <strong>50 GB+</strong>
+                  <p class="promise-copy">用于文档与向量索引</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="mini-pill">适用</span>
+                  <p class="timeline-copy">制度库、合同模板、产品手册、案例归档等需要持续引用和核对的资料。</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="mini-pill">不追求</span>
+                  <p class="timeline-copy">复杂工作流编排、大规模营销化门户或强依赖外部前端运行时的展示页面。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="layout">
+            <div class="card">
+              <div>
+                <h2>部署方式对照</h2>
+                <p class="body-copy">用说明书式对照，帮助团队理解"为什么选择本地优先"。</p>
+              </div>
+              <div class="compare-table">
+                <div class="table-row">
+                  <div class="table-cell"><strong>维度</strong></div>
+                  <div class="table-cell"><strong>docseek 本地部署</strong></div>
+                  <div class="table-cell"><strong>外部云端工具</strong></div>
+                </div>
+                <div class="table-row">
+                  <div class="table-cell">文档去向</div>
+                  <div class="table-cell">保留在本地磁盘与内网服务中</div>
+                  <div class="table-cell">通常需上传到外部平台</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-cell">引用回溯</div>
+                  <div class="table-cell">围绕已上传资料保留来源与片段位置</div>
+                  <div class="table-cell">是否可见、可复核取决于平台能力</div>
+                </div>
+                <div class="table-row">
+                  <div class="table-cell">上线方式</div>
+                  <div class="table-cell">单机或内网节点即可运行，便于交接</div>
+                  <div class="table-cell">通常需要账号体系与额外接入流程</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div>
+                <h2>隐私与本地可信承诺</h2>
+                <p class="body-copy">说明页不是营销话术，而是把边界讲清楚。</p>
+              </div>
+              <div class="promise-list">
+                <div class="promise">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
+                  <div>
+                    <strong>页面静态可读</strong>
+                    <p class="promise-copy">页面主要依靠静态 HTML 与 CSS 呈现，不依赖远程 Tailwind browser runtime 或额外图标脚本。</p>
+                  </div>
+                </div>
+                <div class="promise">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
+                  <div>
+                    <strong>本地路径可控</strong>
+                    <p class="promise-copy">图标继续使用本地 SVG 路径，避免首屏被外链资源阻塞。</p>
+                  </div>
+                </div>
+                <div class="promise">
+                  <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
+                  <div>
+                    <strong>行为边界明确</strong>
+                    <p class="promise-copy">系统默认围绕本地文档回答；若库中没有依据，会直接说明，不制造虚假的确定性。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <p class="body-copy">关于页延续暖米色侧栏、顶部工具栏、编辑感标题和卡片式正文区，改为静态稳定预览实现，可在设计画布中直接显示。</p>
+            <span class="mini-pill">稳定预览实现</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+    <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--claude-background); color: var(--claude-foreground); }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    button, .link-button {
+      border: 1px solid var(--claude-border);
+      background: var(--claude-card);
+      cursor: pointer;
+    }
+    .icon {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 1rem;
+      background-color: currentColor;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      vertical-align: middle;
+    }
+    .page-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+    }
+    .sidebar {
+      background: var(--claude-sidebar);
+      border-right: 1px solid var(--claude-border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--claude-primary);
+      color: var(--claude-primary-foreground);
+    }
+    .brand-kicker,
+    .section-kicker,
+    .eyebrow {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--claude-muted-foreground);
+    }
+    .brand-title,
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-weight: 600;
+      color: var(--claude-card-foreground);
+    }
+    .brand-title { font-size: 24px; line-height: 1.18; }
+    .brand-copy,
+    .body-copy,
+    .table-copy,
+    .timeline-copy,
+    .promise-copy {
+      margin: 0;
+      color: var(--claude-muted-foreground);
+      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+    }
+    .brand-copy { margin-top: 6px; font-size: 14px; }
+    .nav-group { display: grid; gap: 8px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      color: var(--claude-sidebar-foreground);
+    }
+    .nav-item:hover,
+    .nav-item:focus-visible,
+    .nav-item.is-active {
+      background: var(--claude-sidebar-accent);
+      color: var(--claude-sidebar-accent-foreground);
+      outline: 2px solid transparent;
+    }
+    .sidebar-note {
+      margin-top: auto;
+      border: 1px solid var(--claude-border);
+      border-radius: 18px;
+      background: var(--claude-card);
+      padding: 16px;
+    }
+    .main { min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--claude-border);
+      background: var(--claude-background);
+    }
+    .status-row,
+    .top-actions,
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill,
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--claude-border);
+      background: var(--claude-card);
+      font-size: 13px;
+      color: var(--claude-card-foreground);
+      white-space: nowrap;
+    }
+    .mini-pill { background: var(--claude-muted); color: var(--claude-muted-foreground); }
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 160ms ease;
+    }
+    .button-primary {
+      border-color: var(--claude-primary);
+      background: var(--claude-primary);
+      color: var(--claude-primary-foreground);
+    }
+    .button-primary:hover,
+    .button-secondary:hover { transform: translateY(-1px); }
+    .content { padding: 28px; }
+    .frame {
+      border: 1px solid var(--claude-border);
+      border-radius: 24px;
+      background: var(--claude-card);
+      padding: 24px;
+      display: grid;
+      gap: 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .hero-copy h1 {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+    .hero-copy p {
+      margin: 10px 0 0;
+      max-width: 68ch;
+      color: var(--claude-muted-foreground);
+      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+    }
+    .hero-proof,
+    .card {
+      border: 1px solid var(--claude-border);
+      border-radius: 20px;
+      background: var(--claude-background);
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+    .hero-proof strong {
+      font-size: 22px;
+      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      color: var(--claude-card-foreground);
+    }
+    .layout {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .card h2 { font-size: 24px; line-height: 1.2; }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric {
+      border: 1px solid var(--claude-border);
+      border-radius: 16px;
+      background: var(--claude-card);
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 20px;
+      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      color: var(--claude-card-foreground);
+    }
+    .compare-table {
+      display: grid;
+      gap: 10px;
+    }
+    .table-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .table-cell {
+      border: 1px solid var(--claude-border);
+      border-radius: 16px;
+      background: var(--claude-card);
+      padding: 14px;
+      line-height: 1.75;
+    }
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--claude-border);
+      border-radius: 16px;
+      background: var(--claude-card);
+      padding: 14px;
+    }
+    .promise-list,
+    .point-list {
+      display: grid;
+      gap: 10px;
+    }
+    .point,
+    .promise {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--claude-border);
+      border-radius: 16px;
+      background: var(--claude-card);
+      padding: 14px;
+    }
+    .point .icon,
+    .promise .icon { margin-top: 2px; color: var(--claude-primary); }
+    .footer {
+      border: 1px solid var(--claude-border);
+      border-radius: 18px;
+      background: var(--claude-background);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    :focus-visible {
+      outline: 2px solid var(--claude-ring);
+      outline-offset: 2px;
+    }
+    @media (max-width: 1120px) {
+      .page-shell { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--claude-border); }
+      .hero-grid,
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .topbar,
+      .content { padding: 18px; }
+      .frame { padding: 18px; border-radius: 20px; }
+      .metric-grid,
+      .table-row { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</body>
+</html>
