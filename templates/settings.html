@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN" class="light">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
 
       <div class="brand" style="display:flex;gap:14px;align-items:flex-start;">
         <div class="brand-mark" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--claude-primary);color:var(--claude-primary-foreground);">
-          <span class="icon" aria-hidden="true" style="width:24px;height:24px;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/folder-open.svg');mask-image:url('../assets/icons/dl_builtin_claude/folder-open.svg');"></span>
+          <span class="icon" aria-hidden="true" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
         </div>
         <div style="min-width:0;">
           <p class="brand-kicker">本地文档工作台</p>
@@ -26,15 +26,15 @@
       <div class="nav-group" aria-label="主导航" style="display:flex;flex-direction:column;gap:8px;">
         <p class="section-kicker" style="margin-bottom:4px;">导航</p>
         <a href="/" class="nav-item" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;color:var(--claude-sidebar-foreground);text-decoration:none;">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/message-circle.svg');mask-image:url('../assets/icons/dl_builtin_claude/message-circle.svg');"></span>
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/message-circle.svg');mask-image:url('/static/icons/dl_builtin_claude/message-circle.svg');"></span>
           <span>工作台</span>
         </a>
         <div class="nav-item is-active" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;background:var(--claude-sidebar-accent);color:var(--claude-sidebar-accent-foreground);" aria-current="page">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/funnel.svg');mask-image:url('../assets/icons/dl_builtin_claude/funnel.svg');"></span>
-          <span>设置页</span>
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');"></span>
+          <span>设置</span>
         </div>
         <a href="/about" class="nav-item" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;color:var(--claude-sidebar-foreground);text-decoration:none;">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('../assets/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
           <span>关于</span>
         </a>
       </div>
@@ -49,13 +49,13 @@
       <header class="topbar">
         <div class="status-row">
           <span class="pill">
-            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/check.svg');mask-image:url('../assets/icons/dl_builtin_claude/check.svg');"></span>
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
             设置已自动保存到本地项目
           </span>
         </div>
         <div class="top-actions">
           <a href="/" class="button-secondary" style="text-decoration:none;">
-            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/arrow-left.svg');mask-image:url('../assets/icons/dl_builtin_claude/arrow-left.svg');"></span>
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');"></span>
             返回工作台
           </a>
         </div>
@@ -103,7 +103,7 @@
                 </div>
                 <div class="top-actions">
                   <button class="button-primary" type="button" @click="testConnection()">
-                    <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/circle-check.svg');mask-image:url('../assets/icons/dl_builtin_claude/circle-check.svg');"></span>
+                    <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-check.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-check.svg');"></span>
                     测试连接
                   </button>
                   <p x-text="testResult" class="field-help" style="margin:0;"></p>
