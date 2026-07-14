@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="/static/css/app.css">
     <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <script defer src="/static/js/app.js"></script>
-    <style>[x-cloak]{display:none!important}</style>
 </head>
 <body x-data="settingsPage()" x-init="init()">
   <div class="page-shell">
@@ -15,7 +14,7 @@
 
       <div class="brand" style="display:flex;gap:14px;align-items:flex-start;">
         <div class="brand-mark" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--claude-primary);color:var(--claude-primary-foreground);">
-          <span class="icon" aria-hidden="true" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
+          <span class="icon" aria-hidden="true" style="width:24px;height:24px;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/folder-open.svg');mask-image:url('../assets/icons/dl_builtin_claude/folder-open.svg');"></span>
         </div>
         <div style="min-width:0;">
           <p class="brand-kicker">本地文档工作台</p>
@@ -26,27 +25,23 @@
 
       <div class="nav-group" aria-label="主导航" style="display:flex;flex-direction:column;gap:8px;">
         <p class="section-kicker" style="margin-bottom:4px;">导航</p>
+        <a href="/" class="nav-item" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;color:var(--claude-sidebar-foreground);text-decoration:none;">
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/message-circle.svg');mask-image:url('../assets/icons/dl_builtin_claude/message-circle.svg');"></span>
+          <span>工作台</span>
+        </a>
         <div class="nav-item is-active" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;background:var(--claude-sidebar-accent);color:var(--claude-sidebar-accent-foreground);" aria-current="page">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');"></span>
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/funnel.svg');mask-image:url('../assets/icons/dl_builtin_claude/funnel.svg');"></span>
           <span>设置页</span>
         </div>
+        <a href="/about" class="nav-item" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;color:var(--claude-sidebar-foreground);text-decoration:none;">
+          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('../assets/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('../assets/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
+          <span>关于</span>
+        </a>
       </div>
 
       <div class="sidebar-note">
         <p class="eyebrow">运行形态</p>
         <p class="brand-copy">单用户、本地部署、内网 API 驱动。问答过程保留引用与上下文，适合阅读优先的企业场景。</p>
-      </div>
-
-      <!-- Tools Area -->
-      <div style="display:flex;gap:10px;margin-top:4px;">
-        <button onclick="location.href='/settings'" type="button" style="flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;white-space:nowrap;border:0;cursor:pointer;background:var(--claude-muted);color:var(--claude-muted-foreground);">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');mask-image:url('/static/icons/dl_builtin_claude/funnel.svg');"></span>
-          设置
-        </button>
-        <button onclick="location.href='/about'" type="button" style="flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:500;white-space:nowrap;border:0;cursor:pointer;background:var(--claude-muted);color:var(--claude-muted-foreground);">
-          <span class="icon" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
-          关于
-        </button>
       </div>
     </aside>
 
@@ -54,20 +49,15 @@
       <header class="topbar">
         <div class="status-row">
           <span class="pill">
-            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/check.svg');mask-image:url('/static/icons/dl_builtin_claude/check.svg');"></span>
-            内网 API 已连接
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/check.svg');mask-image:url('../assets/icons/dl_builtin_claude/check.svg');"></span>
+            设置已自动保存到本地项目
           </span>
-          <span class="pill muted">配置保存在本地项目</span>
         </div>
         <div class="top-actions">
-          <button class="button-secondary" type="button" onclick="location.href='/'">
-            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');mask-image:url('/static/icons/dl_builtin_claude/arrow-left.svg');"></span>
+          <a href="/" class="button-secondary" style="text-decoration:none;">
+            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/arrow-left.svg');mask-image:url('../assets/icons/dl_builtin_claude/arrow-left.svg');"></span>
             返回工作台
-          </button>
-          <button class="button-primary" type="button" onclick="location.href='/about'">
-            <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-question-mark.svg');"></span>
-            查看部署说明
-          </button>
+          </a>
         </div>
       </header>
 
@@ -75,7 +65,7 @@
         <div class="frame">
           <section class="hero">
             <h1>设置页</h1>
-            <p>把 API 连接、模型参数与本地索引策略整理成一页受控表单。信息不追求炫技，而是让部署者快速确认系统是否可用、是否可信、是否便于继续维护。</p>
+            <p>配置 API 连接、模型参数与本地索引策略，让系统快速就绪、便于维护。</p>
           </section>
 
           <section class="layout">
@@ -84,391 +74,75 @@
                 <div class="split-header">
                   <div>
                     <h2>API 连接</h2>
-                    <p class="body-copy">配置内网服务地址、鉴权信息与模型参数，避免跨系统填写。</p>
+                    <p class="body-copy">配置内网服务地址与鉴权信息。</p>
                   </div>
-                  <span class="stat-pill" :class="testOk === true ? 'success' : (testOk === false ? 'error' : 'success')" x-cloak x-show="testOk !== null" x-text="testOk ? '测试通过' : '测试失败'"></span>
+                  <span class="stat-pill success" x-show="testOk === true">连接通过</span>
+                  <span class="stat-pill" style="border-color:var(--claude-destructive);background:var(--claude-destructive);color:var(--claude-destructive-foreground);" x-show="testOk === false">连接失败</span>
                 </div>
                 <div class="field-grid">
                   <label class="field">
-                    <span class="field-label">API 服务地址</span>
-                    <input class="input-shell" type="text" x-model="config.api_base_url" placeholder="http://10.0.8.21:8000/v1">
-                    <p class="field-help">用于问答与嵌入统一访问，建议与向量服务保持在同一内网域。</p>
+                    <span class="field-label">服务地址 (Base URL)</span>
+                    <input class="input-shell" type="text" placeholder="https://api.example.com/v1" x-model="config.api_base_url">
+                    <p class="field-help">OpenAI 兼容的 API 基础地址，用于问答与嵌入统一访问。</p>
                   </label>
                   <label class="field">
-                    <span class="field-label">API Key</span>
-                    <input class="input-shell" type="password" x-model="config.api_key" placeholder="sk-...">
-                    <p class="field-help">令牌仅保存在本机配置，不出现在前端运行时脚本中。</p>
+                    <span class="field-label">API 密钥</span>
+                    <input class="input-shell" type="password" placeholder="sk-..." x-model="config.api_key">
+                    <p class="field-help">密钥仅保存在本机配置文件中，不会对外发送。</p>
                   </label>
                   <label class="field">
                     <span class="field-label">嵌入模型</span>
                     <input class="input-shell" type="text" x-model="config.embedding_model">
-                    <p class="field-help">用于文档向量化的嵌入模型名称。</p>
+                    <p class="field-help">用于文档向量化的模型名称。</p>
                   </label>
                   <label class="field">
                     <span class="field-label">对话模型</span>
                     <input class="input-shell" type="text" x-model="config.chat_model">
-                    <p class="field-help">用于问答的对话模型名称。</p>
-                  </label>
-                  <label class="field">
-                    <span class="field-label">历史轮次</span>
-                    <input class="input-shell" type="number" x-model="config.history_turns">
-                    <p class="field-help">对话时携带的历史消息轮次，数值越大上下文越丰富。</p>
+                    <p class="field-help">用于 RAG 问答的大语言模型。</p>
                   </label>
                 </div>
                 <div class="top-actions">
                   <button class="button-primary" type="button" @click="testConnection()">
-                    <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('/static/icons/dl_builtin_claude/circle-check.svg');mask-image:url('/static/icons/dl_builtin_claude/circle-check.svg');"></span>
+                    <span class="icon" aria-hidden="true" style="-webkit-mask-image:url('../assets/icons/dl_builtin_claude/circle-check.svg');mask-image:url('../assets/icons/dl_builtin_claude/circle-check.svg');"></span>
                     测试连接
                   </button>
-                  <button class="button-secondary" type="button" @click="save()">保存配置</button>
-                </div>
-                <div x-show="testResult" x-cloak style="padding:12px 14px;border-radius:14px;border:1px solid var(--claude-border);background:var(--claude-card);">
-                  <p class="field-help" style="margin:0;" :style="testOk ? 'color:var(--success);' : 'color:var(--error);'" x-text="testResult"></p>
+                  <p x-text="testResult" class="field-help" style="margin:0;"></p>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <h2>回答规则</h2>
-                  <p class="body-copy">将产品行为约束写清楚，减少"像黑箱一样"的不安感。</p>
+                  <h2>对话参数</h2>
+                  <p class="body-copy">控制问答上下文与检索行为。</p>
                 </div>
-                <div class="rule-row">
-                  <strong>引用优先</strong>
-                  <p class="note-copy">回答优先引用已上传文档；若证据不足，直接说明"当前库中未找到明确依据"。</p>
-                </div>
-                <div class="rule-row">
-                  <strong>本地保存</strong>
-                  <p class="note-copy">聊天记录、知识库配置与最近测试结果仅保存在本项目目录中，不依赖第三方浏览器运行时。</p>
-                </div>
-                <div class="rule-row">
-                  <strong>默认语气</strong>
-                  <p class="note-copy">保持克制、可信、书面化表达，避免夸张承诺或不必要的营销措辞。</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="stack">
-              <article class="card">
-                <div class="split-header">
-                  <div>
-                    <h2>部署规格摘要</h2>
-                    <p class="body-copy">方便交接时快速复述硬件和运行边界。</p>
-                  </div>
-                </div>
-                <div class="spec-row">
-                  <div class="split-header">
-                    <strong>运行方式</strong>
-                    <span class="mini-pill">单机 / 内网</span>
-                  </div>
-                  <p class="note-copy">适合单团队或单部门使用，强调文档不出网、索引链路可控。</p>
-                </div>
-                <div class="spec-row">
-                  <div class="split-header">
-                    <strong>模型组合</strong>
-                    <span class="mini-pill" x-text="config.chat_model + ' + ' + config.embedding_model"></span>
-                  </div>
-                  <p class="note-copy">兼顾响应速度与制度类文本的稳定问答表现。</p>
+                <div class="field-grid">
+                  <label class="field">
+                    <span class="field-label">历史轮次</span>
+                    <input class="input-shell" type="number" min="1" max="20" x-model="config.history_turns">
+                    <p class="field-help">每次对话保留的历史消息轮次数（1–20 轮）。</p>
+                  </label>
                 </div>
               </article>
 
               <article class="card">
                 <div>
-                  <h2>部署备注</h2>
-                  <p class="body-copy">保留一段给运维与业务共同阅读的说明，减少切换文档的成本。</p>
+                  <h2>保存配置</h2>
+                  <p class="body-copy">将当前配置写入本地项目文件。</p>
                 </div>
-                <div class="spec-row">
-                  <p class="note-copy">当前部署在内网单机环境，文档索引目录位于本地磁盘。更新建议在工作日晚间批处理，以免影响白天的问答响应。若新增制度类文档，请优先补充标题和发布日期，便于引用回溯。</p>
+                <div class="top-actions">
+                  <button class="button-primary" type="button" @click="save()">保存配置</button>
                 </div>
               </article>
             </div>
           </section>
 
           <footer class="footer">
-            <p class="body-copy">设置页使用静态 HTML 与本地 SVG 图标路径，没有远程 Tailwind runtime 或额外外链脚本，画布可稳定显示。</p>
+            <p class="body-copy">设置页使用本地 CSS 与 Alpine.js 驱动，不依赖远程 Tailwind runtime。</p>
             <span class="mini-pill">稳定预览实现</span>
           </footer>
         </div>
       </main>
     </div>
   </div>
-
-    <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--claude-background); color: var(--claude-foreground); }
-    body {
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea, select { font: inherit; color: inherit; }
-    button, .link-button {
-      border: 1px solid var(--claude-border);
-      background: var(--claude-card);
-      cursor: pointer;
-    }
-    .icon {
-      display: inline-block;
-      width: 1rem;
-      height: 1rem;
-      flex: 0 0 1rem;
-      background-color: currentColor;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-position: center;
-      mask-position: center;
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      vertical-align: middle;
-    }
-    .page-shell {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 288px minmax(0, 1fr);
-    }
-    .sidebar {
-      background: var(--claude-sidebar);
-      border-right: 1px solid var(--claude-border);
-      padding: 28px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .brand {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--claude-primary);
-      color: var(--claude-primary-foreground);
-    }
-    .brand-kicker,
-    .section-kicker,
-    .eyebrow,
-    .field-label {
-      margin: 0;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--claude-muted-foreground);
-    }
-    .brand-title,
-    h1,
-    h2,
-    h3 {
-      margin: 0;
-      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
-      font-weight: 600;
-      color: var(--claude-card-foreground);
-    }
-    .brand-title { font-size: 24px; line-height: 1.18; }
-    .brand-copy,
-    .body-copy,
-    .field-help,
-    .table-cell,
-    .note-copy {
-      margin: 0;
-      color: var(--claude-muted-foreground);
-      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
-    }
-    .brand-copy { margin-top: 6px; font-size: 14px; }
-    .nav-group { display: grid; gap: 8px; }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 12px;
-      color: var(--claude-sidebar-foreground);
-    }
-    .nav-item:hover,
-    .nav-item:focus-visible,
-    .nav-item.is-active {
-      background: var(--claude-sidebar-accent);
-      color: var(--claude-sidebar-accent-foreground);
-      outline: 2px solid transparent;
-    }
-    .sidebar-note {
-      margin-top: auto;
-      border: 1px solid var(--claude-border);
-      border-radius: 18px;
-      background: var(--claude-card);
-      padding: 16px;
-    }
-    .main { min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 20px 28px;
-      border-bottom: 1px solid var(--claude-border);
-      background: var(--claude-background);
-    }
-    .status-row,
-    .top-actions,
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .pill,
-    .mini-pill,
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--claude-border);
-      background: var(--claude-card);
-      font-size: 13px;
-      color: var(--claude-card-foreground);
-      white-space: nowrap;
-    }
-    .pill.muted,
-    .mini-pill { background: var(--claude-muted); color: var(--claude-muted-foreground); }
-    .stat-pill.success {
-      border-color: var(--claude-border);
-      background: var(--claude-sidebar-accent);
-      color: var(--claude-sidebar-accent-foreground);
-    }
-    .stat-pill.error {
-      border-color: var(--claude-border);
-      background: var(--claude-destructive);
-      color: var(--claude-destructive-foreground);
-    }
-    .button-primary,
-    .button-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 12px;
-      white-space: nowrap;
-      transition: transform 160ms ease;
-    }
-    .button-primary {
-      border-color: var(--claude-primary);
-      background: var(--claude-primary);
-      color: var(--claude-primary-foreground);
-    }
-    .button-primary:hover,
-    .button-secondary:hover { transform: translateY(-1px); }
-    .content { padding: 28px; }
-    .frame {
-      border: 1px solid var(--claude-border);
-      border-radius: 24px;
-      background: var(--claude-card);
-      padding: 24px;
-      display: grid;
-      gap: 24px;
-    }
-    .hero h1 {
-      font-size: clamp(30px, 4vw, 42px);
-      line-height: 1.16;
-      text-wrap: balance;
-    }
-    .hero p {
-      margin: 10px 0 0;
-      max-width: 72ch;
-      color: var(--claude-muted-foreground);
-      font-family: "Iowan Old Style", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
-    }
-    .layout {
-      display: grid;
-      gap: 24px;
-      grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
-      align-items: start;
-    }
-    .stack { display: grid; gap: 18px; }
-    .card {
-      border: 1px solid var(--claude-border);
-      border-radius: 20px;
-      background: var(--claude-background);
-      padding: 18px;
-      display: grid;
-      gap: 16px;
-    }
-    .card h2 { font-size: 24px; line-height: 1.2; }
-    .split-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .field-grid {
-      display: grid;
-      gap: 14px;
-    }
-    .field {
-      display: grid;
-      gap: 8px;
-    }
-    .input-shell,
-    .text-shell,
-    .select-shell {
-      width: 100%;
-      min-height: 46px;
-      border: 1px solid var(--claude-border);
-      border-radius: 14px;
-      background: var(--claude-card);
-      padding: 12px 14px;
-      color: var(--claude-card-foreground);
-    }
-    .text-shell {
-      min-height: 106px;
-      resize: vertical;
-      line-height: 1.75;
-    }
-    .range-row,
-    .rule-row,
-    .spec-row {
-      border: 1px solid var(--claude-border);
-      border-radius: 16px;
-      background: var(--claude-card);
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-    }
-    .footer {
-      border: 1px solid var(--claude-border);
-      border-radius: 18px;
-      background: var(--claude-background);
-      padding: 16px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    :focus-visible {
-      outline: 2px solid var(--claude-ring);
-      outline-offset: 2px;
-    }
-    @media (max-width: 1120px) {
-      .page-shell { grid-template-columns: 1fr; }
-      .sidebar { border-right: 0; border-bottom: 1px solid var(--claude-border); }
-      .layout { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 720px) {
-      .topbar,
-      .content { padding: 18px; }
-      .frame { padding: 18px; border-radius: 20px; }
-      .button-primary,
-      .button-secondary { width: auto; }
-    }
-  </style>
 </body>
 </html>
