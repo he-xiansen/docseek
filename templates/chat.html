@@ -389,53 +389,82 @@
         </div>
     </div>
     <!-- 首次配置向导 -->
-    <div class="modal-overlay" x-show="showSetupWizard" x-cloak
-         style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);">
-      <div class="modal-content" style="background:var(--claude-card);border-radius:16px;padding:32px;max-width:520px;width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);"
-           @click.stop="">
-        <h2 style="font-size:20px;font-weight:600;margin-bottom:8px;">欢迎使用 docseek</h2>
-        <p style="color:var(--claude-muted-foreground);margin-bottom:24px;font-size:14px;">
-          首次使用，请配置 API 连接信息。这些信息将保存在本地配置文件中。
-        </p>
+    <div class="wizard-overlay" x-show="showSetupWizard" x-cloak
+         style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);">
+      <div class="wizard-card" @click.stop=""
+           style="background:var(--claude-card);border-radius:20px;width:480px;max-width:92vw;max-height:88vh;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;">
 
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          <label class="field">
-            <span class="field-label">服务地址 (Base URL)</span>
-            <input class="input-shell" type="text" x-model="wizardConfig.api_base_url"
-                   placeholder="https://ark.cn-beijing.volces.com/api/plan/v3">
-          </label>
-          <label class="field">
-            <span class="field-label">API 密钥</span>
-            <input class="input-shell" type="password" x-model="wizardConfig.api_key" placeholder="sk-...">
-          </label>
-          <label class="field">
-            <span class="field-label">对话模型</span>
-            <input class="input-shell" type="text" x-model="wizardConfig.chat_model"
-                   placeholder="deepseek-v4-pro">
-          </label>
-          <label class="field">
-            <span class="field-label">嵌入模型</span>
-            <input class="input-shell" type="text" x-model="wizardConfig.embedding_model"
-                   placeholder="doubao-embedding-vision">
-          </label>
-          <label class="field">
-            <span class="field-label">历史轮次</span>
-            <input class="input-shell" type="number" min="1" max="20" x-model.number="wizardConfig.history_turns">
-          </label>
+        <!-- Step 1 -->
+        <div x-show="wizardStep === 1" style="display:flex;flex-direction:column;flex:1;">
+          <div style="padding:40px 36px 0;">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--claude-primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+              <span class="icon" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');background:var(--claude-primary-foreground);"></span>
+            </div>
+            <h2 style="font-size:22px;font-weight:600;margin-bottom:6px;">欢迎使用 docseek</h2>
+            <p style="color:var(--claude-muted-foreground);font-size:14px;margin-bottom:28px;line-height:1.6;">
+              本地文档智能检索与对话工具。请配置 API 连接信息以开始使用。
+            </p>
+            <label class="field" style="margin-bottom:16px;">
+              <span class="field-label">服务地址 (Base URL)</span>
+              <input class="input-shell" type="text" x-model="wizardConfig.api_base_url"
+                     placeholder="https://ark.cn-beijing.volces.com/api/plan/v3">
+            </label>
+            <label class="field" style="margin-bottom:16px;">
+              <span class="field-label">API 密钥</span>
+              <input class="input-shell" type="password" x-model="wizardConfig.api_key" placeholder="sk-...">
+            </label>
+            <label class="field" style="margin-bottom:8px;">
+              <span class="field-label">对话模型</span>
+              <input class="input-shell" type="text" x-model="wizardConfig.chat_model" placeholder="deepseek-v4-pro">
+            </label>
+          </div>
+          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--claude-border);">
+            <span style="font-size:12px;color:var(--claude-muted-foreground);">步骤 1 / 2</span>
+            <div style="display:flex;gap:10px;">
+              <button class="button-secondary" type="button" @click="skipSetupWizard()" style="font-size:13px;">跳过</button>
+              <button class="button-primary" type="button" @click="wizardNext()"
+                      :disabled="!wizardConfig.api_base_url.trim() || !wizardConfig.api_key.trim()"
+                      style="font-size:13px;">下一步</button>
+            </div>
+          </div>
         </div>
 
-        <div style="display:flex;gap:12px;margin-top:24px;">
-          <button class="button-secondary" type="button" @click="skipSetupWizard()"
-                  style="flex:1;">跳过，稍后设置</button>
-          <button class="button-primary" type="button" @click="saveSetupWizard()"
-                  :disabled="!wizardConfig.api_base_url.trim() || wizardSaving"
-                  style="flex:1;">
-            <span x-show="!wizardSaving">测试并保存</span>
-            <span x-show="wizardSaving">测试中...</span>
-          </button>
+        <!-- Step 2 -->
+        <div x-show="wizardStep === 2" style="display:flex;flex-direction:column;flex:1;">
+          <div style="padding:40px 36px 0;">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--claude-primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+              <span class="icon" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/file.svg');mask-image:url('/static/icons/dl_builtin_claude/file.svg');background:var(--claude-primary-foreground);"></span>
+            </div>
+            <h2 style="font-size:22px;font-weight:600;margin-bottom:6px;">模型与参数</h2>
+            <p style="color:var(--claude-muted-foreground);font-size:14px;margin-bottom:28px;line-height:1.6;">
+              配置文档嵌入模型与对话行为参数。
+            </p>
+            <label class="field" style="margin-bottom:16px;">
+              <span class="field-label">嵌入模型</span>
+              <input class="input-shell" type="text" x-model="wizardConfig.embedding_model" placeholder="doubao-embedding-vision">
+            </label>
+            <label class="field" style="margin-bottom:8px;">
+              <span class="field-label">对话历史轮次</span>
+              <input class="input-shell" type="number" min="1" max="20" x-model.number="wizardConfig.history_turns">
+              <p class="field-help">每次对话保留最近 N 轮历史，避免 token 超限。</p>
+            </label>
+          </div>
+          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--claude-border);">
+            <span style="font-size:12px;color:var(--claude-muted-foreground);">步骤 2 / 2</span>
+            <div style="display:flex;gap:10px;">
+              <button class="button-secondary" type="button" @click="wizardStep = 1" style="font-size:13px;">上一步</button>
+              <button class="button-primary" type="button" @click="saveSetupWizard()"
+                      :disabled="wizardSaving"
+                      style="font-size:13px;">
+                <span x-show="!wizardSaving">完成</span>
+                <span x-show="wizardSaving">保存中...</span>
+              </button>
+            </div>
+          </div>
         </div>
+
         <p x-show="wizardError" x-text="wizardError"
-           style="color:var(--claude-destructive);margin-top:12px;font-size:13px;"></p>
+           style="color:var(--claude-destructive);padding:0 36px 20px;font-size:13px;text-align:center;"></p>
       </div>
     </div>
 

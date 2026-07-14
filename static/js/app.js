@@ -19,7 +19,7 @@ function docseekApp() {
         newKbName: '',
 
         // -- 首次配置向导 --
-        showSetupWizard: false,
+        showSetupWizard: false, wizardStep: 1,
         wizardConfig: {
             api_base_url: '',
             api_key: '',
@@ -286,6 +286,7 @@ function docseekApp() {
                     const cfg = data.data;
                     if (!cfg.api_base_url || !cfg.api_key) {
                         this.showSetupWizard = true;
+                        this.wizardStep = 1;
                         this.wizardConfig.api_base_url = cfg.api_base_url || '';
                         this.wizardConfig.api_key = cfg.api_key || '';
                         this.wizardConfig.chat_model = cfg.chat_model || 'deepseek-v4-pro';
@@ -295,6 +296,7 @@ function docseekApp() {
                 }
             } catch (e) {
                 this.showSetupWizard = true;
+                this.wizardStep = 1;
             }
         },
 
@@ -331,8 +333,13 @@ function docseekApp() {
             this.wizardSaving = false;
         },
 
+        wizardNext() {
+            this.wizardStep = 2;
+        },
+
         skipSetupWizard() {
             this.showSetupWizard = false;
+            this.wizardStep = 1;
         },
     };
 }
