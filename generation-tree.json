@@ -1,0 +1,115 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": [
+      "page-chat",
+      "page-chat-simple",
+      "page-chat-simple-v2",
+      "page-settings",
+      "page-about"
+    ],
+    "output": "partials/project-shell.html",
+    "sharedRegions": [
+      "app frame",
+      "warm sidebar navigation",
+      "top utility bar",
+      "global spacing rhythm",
+      "editorial typography system"
+    ],
+    "privateRegions": [],
+    "mutableSlots": [
+      "activeNavItem",
+      "pageTitle",
+      "pageEyebrow",
+      "pageLead",
+      "topbarStatus"
+    ],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-chat",
+        "kind": "page-leaf",
+        "pageIds": ["page-chat"],
+        "output": "pages/chat.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "knowledge-base panel",
+          "conversation stream",
+          "document upload block",
+          "composer area",
+          "reference list"
+        ],
+        "mutableSlots": ["activeNavItem", "pageTitle", "pageEyebrow", "pageLead", "topbarStatus"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-chat-simple",
+        "kind": "page-leaf",
+        "pageIds": ["page-chat-simple"],
+        "output": "pages/chat-simple.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "expanded sidebar KB & history controls",
+          "conversation stream",
+          "composer area",
+          "document upload zone",
+          "reference strip"
+        ],
+        "mutableSlots": ["activeNavItem", "pageTitle", "pageEyebrow", "pageLead", "topbarStatus"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-chat-simple-v2",
+        "kind": "page-leaf",
+        "pageIds": ["page-chat-simple-v2"],
+        "output": "pages/chat-simple-v2.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "sidebar bottom utility section",
+          "conversation stream",
+          "composer area",
+          "document upload zone",
+          "reference strip"
+        ],
+        "mutableSlots": ["activeNavItem", "pageTitle", "pageEyebrow", "pageLead", "topbarStatus"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-settings",
+        "kind": "page-leaf",
+        "pageIds": ["page-settings"],
+        "output": "pages/settings.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "api connection form",
+          "model configuration cards",
+          "connection test result",
+          "deployment notes"
+        ],
+        "mutableSlots": ["activeNavItem", "pageTitle", "pageEyebrow", "pageLead", "topbarStatus"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-about",
+        "kind": "page-leaf",
+        "pageIds": ["page-about"],
+        "output": "pages/about.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "product positioning hero",
+          "hardware requirements summary",
+          "deployment comparison",
+          "privacy and local-first promise"
+        ],
+        "mutableSlots": ["activeNavItem", "pageTitle", "pageEyebrow", "pageLead", "topbarStatus"],
+        "status": "generated",
+        "children": []
+      }
+    ]
+  }
+}

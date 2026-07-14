@@ -1,0 +1,162 @@
+{
+  "data": [
+    {
+      "id": "page-chat",
+      "title": "主对话页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1783869600000,
+      "canvasData": {
+        "x": 0,
+        "y": 946,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/chat.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-chat-simple",
+      "title": "主对话页 · 聚焦模式",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1783878900000,
+      "canvasData": {
+        "x": -108,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/chat-simple.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-chat-simple-v2",
+      "title": "主对话页 · 聚焦模式 · 优化布局",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1783879900000,
+      "canvasData": {
+        "x": -96,
+        "y": 564,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/chat-simple-v2.html",
+        "interactions": [
+          {
+            "domId": "btn-settings",
+            "targetPageId": "page-settings-v2",
+            "transitionLabel": "打开设置"
+          },
+          {
+            "domId": "btn-about",
+            "targetPageId": "page-about-v2",
+            "transitionLabel": "打开关于"
+          },
+          {
+            "domId": "cta-settings",
+            "targetPageId": "page-settings-v2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1783869600000,
+      "canvasData": {
+        "x": 552,
+        "y": 48,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "btn-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "当前页"
+          },
+          {
+            "domId": "btn-about",
+            "targetPageId": "page-about",
+            "hideEdge": true,
+            "transitionLabel": "打开关于"
+          },
+          {
+            "domId": "back-chat",
+            "targetPageId": "page-chat-simple-v2",
+            "hideEdge": true,
+            "transitionLabel": "返回工作台"
+          },
+          {
+            "domId": "cta-about",
+            "targetPageId": "page-about",
+            "transitionLabel": "查看部署说明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-about",
+      "title": "关于页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1783869600000,
+      "canvasData": {
+        "x": 1240,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/about.html",
+        "interactions": [
+          {
+            "domId": "btn-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "打开设置"
+          },
+          {
+            "domId": "btn-about",
+            "targetPageId": "page-about",
+            "hideEdge": true,
+            "transitionLabel": "当前页"
+          },
+          {
+            "domId": "back-settings",
+            "targetPageId": "page-settings",
+            "hideEdge": true,
+            "transitionLabel": "返回设置"
+          },
+          {
+            "domId": "back-chat",
+            "targetPageId": "page-chat-simple-v2",
+            "hideEdge": true,
+            "transitionLabel": "进入工作台"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "desktop",
+    "projectName": "docseek 文档助手",
+    "designLibrary": {
+      "name": "Claude",
+      "id": "dl_builtin_claude",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude",
+      "versionSource": null
+    },
+    "showEdge": true
+  }
+}

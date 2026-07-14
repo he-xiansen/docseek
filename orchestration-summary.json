@@ -1,0 +1,869 @@
+{
+  "project": {
+    "name": "docseek 文档助手",
+    "path": "e:\\code\\trae\\design\\docseek",
+    "operation": "create",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "replicationMode": null,
+    "sourceUrl": null,
+    "visualSpecExcerpt": null,
+    "styleDefinitionBrief": null,
+    "designRead": "本地知识库桌面应用 / 企业内部用户 / 温暖可信 / 中高密度 / 避免霓虹科技感",
+    "designDials": {
+      "layoutVariance": 2,
+      "motionIntensity": 1,
+      "visualDensity": 4
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": "以单一陶土色作为强调色，纸感浅底与暖灰文字承担结构层次；状态色仅用于连接、索引与告警反馈。",
+      "shapeSystem": "输入框、卡片与按钮采用 12px-16px 核心圆角，重要容器可提升到 20px-24px，但整体仍保持克制。",
+      "typographySystem": "标题使用 Newsreader 的书卷感衬线气质，正文与配置标签分别以 Lora 和 Poppins 形成阅读/控制双系统，技术说明可用 Geist Mono 点缀。",
+      "spacingSystem": "遵循 4px 基础节奏，以 16/24/32/48 的区块间距组织信息密度较高的桌面工作台。",
+      "componentLanguage": "侧栏分组安静、卡片边框低对比、聊天气泡可读性优先，输入与操作条强调克制而明确的层次。",
+      "surfaceAndDepth": "优先使用暖色表面和细边框分层，阴影轻薄如纸张堆叠，不出现发光或重投影。",
+      "imageryAndIconography": "以线性图标和信息卡片为主，不依赖装饰大图，重点在内容可读和状态提示。",
+      "interactionTone": "悬停与选中反馈轻柔可信，导航高亮不夸张，流式输出和状态变化应安静而明确。"
+    },
+    "specsConstraints": null,
+    "sharedProjectShellContract": {
+      "navigationShell": "左侧固定暖米色侧栏包含品牌、知识库/对话/文档分组与底部说明入口；顶部工具栏展示当前工作区状态与轻量操作。",
+      "primaryColorSystem": "全项目只使用单一陶土色作为主强调，用于活动导航、主按钮、关键徽标与重要状态。",
+      "typographySystem": "标题使用 Newsreader，正文使用 Lora，紧凑控件与标签使用 Poppins，技术短标签使用 Geist Mono。",
+      "radiusScale": "核心控件 12px，主要卡片 16px，重点容器 20px-24px。",
+      "surfaceDepthModel": "纸感浅底 + 低对比边框 + 轻阴影的层次模型，避免深色面板和高饱和渐变。",
+      "ctaStyle": "主按钮使用陶土色填充与浅色文字，次按钮采用暖白底和细边框，文案简短直接。",
+      "alignmentRules": "页面内容采用左侧对齐与稳定网格，顶部标题区、工具条、表单行和状态条共享一致的留白节奏。"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": [
+          "page-chat",
+          "page-chat-simple",
+          "page-chat-simple-v2",
+          "page-settings",
+          "page-about"
+        ],
+        "output": "partials/project-shell.html",
+        "sharedRegions": [
+          "app frame",
+          "warm sidebar navigation",
+          "top utility bar",
+          "global spacing rhythm",
+          "editorial typography system"
+        ],
+        "privateRegions": [],
+        "mutableSlots": [
+          "activeNavItem",
+          "pageTitle",
+          "pageEyebrow",
+          "pageLead",
+          "topbarStatus"
+        ],
+        "status": "generated",
+        "children": [
+          {
+            "nodeId": "gen-page-chat",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-chat"
+            ],
+            "output": "pages/chat.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "knowledge-base panel",
+              "conversation stream",
+              "document upload block",
+              "composer area",
+              "reference list"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle",
+              "pageEyebrow",
+              "pageLead",
+              "topbarStatus"
+            ],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-chat-simple",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-chat-simple"
+            ],
+            "output": "pages/chat-simple.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "expanded sidebar KB & history controls",
+              "conversation stream",
+              "composer area",
+              "document upload zone",
+              "reference strip"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle",
+              "pageEyebrow",
+              "pageLead",
+              "topbarStatus"
+            ],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-chat-simple-v2",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-chat-simple-v2"
+            ],
+            "output": "pages/chat-simple-v2.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "sidebar bottom utility section",
+              "conversation stream",
+              "composer area",
+              "document upload zone",
+              "reference strip"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle",
+              "pageEyebrow",
+              "pageLead",
+              "topbarStatus"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-settings",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-settings"
+            ],
+            "output": "pages/settings.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "api connection form",
+              "model configuration cards",
+              "connection test result",
+              "deployment notes"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle",
+              "pageEyebrow",
+              "pageLead",
+              "topbarStatus"
+            ],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-about",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-about"
+            ],
+            "output": "pages/about.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "product positioning hero",
+              "hardware requirements summary",
+              "deployment comparison",
+              "privacy and local-first promise"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle",
+              "pageEyebrow",
+              "pageLead",
+              "topbarStatus"
+            ],
+            "status": "generated",
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "designSource": {
+    "operatingMode": "library-bound",
+    "libraryIdentity": {
+      "name": "Claude",
+      "id": "dl_builtin_claude",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude",
+      "versionSource": null
+    },
+    "libraryPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude",
+    "cssFilePath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\colors_and_type.css",
+    "brandPrefix": "claude",
+    "themeMode": "light",
+    "designDecisionSummary": "温暖纸感底色、陶土色单强调、书卷式标题与阅读友好的对话表面，整体保持安静、可信、非科技炫光的 Claude 气质。",
+    "componentContractKind": "legacy-json",
+    "forbiddenInventedComponents": [],
+    "allowedComponents": [
+      "badge",
+      "button",
+      "card",
+      "chat-bubble",
+      "input",
+      "navigation"
+    ],
+    "styleConstraints": {
+      "radiusMax": 24,
+      "spacingBase": 4,
+      "fontSizeBody": 14,
+      "fontSizeMin": 11,
+      "controlHeightDefault": 40,
+      "controlHeightLarge": 44
+    },
+    "productContext": {
+      "kitType": "claude-editorial-webapp",
+      "productType": "本地 RAG 文档问答应用"
+    },
+    "actualTokenNameReference": [
+      {
+        "semanticPurpose": "页面背景",
+        "tokenName": "claude-background"
+      },
+      {
+        "semanticPurpose": "正文文字",
+        "tokenName": "claude-foreground"
+      },
+      {
+        "semanticPurpose": "卡片背景",
+        "tokenName": "claude-card"
+      },
+      {
+        "semanticPurpose": "卡片文字",
+        "tokenName": "claude-card-foreground"
+      },
+      {
+        "semanticPurpose": "主强调色",
+        "tokenName": "claude-primary"
+      },
+      {
+        "semanticPurpose": "主按钮文字",
+        "tokenName": "claude-primary-foreground"
+      },
+      {
+        "semanticPurpose": "弱化表面",
+        "tokenName": "claude-muted"
+      },
+      {
+        "semanticPurpose": "弱化文字",
+        "tokenName": "claude-muted-foreground"
+      },
+      {
+        "semanticPurpose": "边框",
+        "tokenName": "claude-border"
+      },
+      {
+        "semanticPurpose": "焦点环",
+        "tokenName": "claude-ring"
+      },
+      {
+        "semanticPurpose": "侧栏背景",
+        "tokenName": "claude-sidebar"
+      },
+      {
+        "semanticPurpose": "侧栏文字",
+        "tokenName": "claude-sidebar-foreground"
+      },
+      {
+        "semanticPurpose": "侧栏活动底色",
+        "tokenName": "claude-sidebar-accent"
+      },
+      {
+        "semanticPurpose": "侧栏活动文字",
+        "tokenName": "claude-sidebar-accent-foreground"
+      }
+    ],
+    "iconAssets": {
+      "source": "assets/icons",
+      "projectIconDir": "assets/icons/dl_builtin_claude",
+      "libraryKey": "dl_builtin_claude",
+      "renderMethod": "css-mask",
+      "pathTemplate": "../assets/icons/dl_builtin_claude/{name}.svg",
+      "availableNames": [
+        "arrow-down",
+        "arrow-left",
+        "arrow-right",
+        "arrow-up",
+        "box",
+        "check",
+        "chevron-down",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "chevrons-down-up",
+        "chevrons-up-down",
+        "circle-alert",
+        "circle-check",
+        "circle-minus",
+        "circle-pause",
+        "circle-play",
+        "circle-plus",
+        "circle-question-mark",
+        "external-link",
+        "file",
+        "folder-open",
+        "folder",
+        "funnel",
+        "grip",
+        "heart",
+        "house",
+        "mail",
+        "map-pin",
+        "message-circle-more",
+        "mouse-pointer-click",
+        "pen-line",
+        "send-horizontal",
+        "star",
+        "tag",
+        "thumbs-down",
+        "thumbs-up",
+        "trash-2",
+        "triangle-alert",
+        "user"
+      ],
+      "totalCount": 40,
+      "coloringRule": "默认沿用 currentColor，可用 Claude 语义色变量着色"
+    }
+  },
+  "pages": [
+    {
+      "nodeId": "page-chat",
+      "slug": "chat",
+      "title": "主对话页",
+      "htmlSrc": "pages/chat.html",
+      "pageIndex": 1,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "businessScenario": "上传文档、切换知识库并基于引用进行多轮问答",
+      "visualNorthStar": "像一张安静的研究工作台，左侧管理密度高但主对话阅读感仍然轻松。",
+      "compositionPattern": "editorial workbench split layout",
+      "continuityAnchors": [
+        "温暖纸感背景",
+        "浅米色侧栏",
+        "书卷式标题与低饱和强调",
+        "细边框与轻阴影卡片"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\ui_kits\\website\\index.html",
+      "componentPlan": [
+        {
+          "slug": "navigation",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-navigation.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\navigation.json"
+        },
+        {
+          "slug": "chat-bubble",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-chat-bubble.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\chat-bubble.json"
+        },
+        {
+          "slug": "input",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-input.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\input.json"
+        },
+        {
+          "slug": "card",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-card.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\card.json"
+        },
+        {
+          "slug": "badge",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-badge.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\badge.json"
+        },
+        {
+          "slug": "button",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-button.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\button.json"
+        }
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "首屏信息密度高",
+        "长文件名与引用列表换行"
+      ],
+      "generationNodeId": "gen-page-chat",
+      "generationPath": [
+        "gen-project-shell",
+        "gen-page-chat"
+      ],
+      "inheritedFragments": [
+        "partials/project-shell.html"
+      ],
+      "privateRegions": [
+        "knowledge-base panel",
+        "conversation stream",
+        "document upload block",
+        "composer area",
+        "reference list"
+      ],
+      "mutableSlots": [
+        "activeNavItem",
+        "pageTitle",
+        "pageEyebrow",
+        "pageLead",
+        "topbarStatus"
+      ]
+    },
+    {
+      "nodeId": "page-chat-simple",
+      "slug": "chat-simple",
+      "title": "主对话页 · 聚焦模式",
+      "htmlSrc": "pages/chat-simple.html",
+      "pageIndex": 4,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "comparison-from-source",
+      "sourcePageId": "page-chat",
+      "sourceHtmlSrc": "pages/chat.html",
+      "pageType": "information-dense",
+      "businessScenario": "聚焦对话本身，知识库与文档管理移入侧栏，主区域只保留对话流与输入区",
+      "visualNorthStar": "像一面安静的书桌，左侧抽屉管理资源，正前方只有对话与思考空间。",
+      "compositionPattern": "sidebar-control + focused-conversation single column",
+      "continuityAnchors": [
+        "温暖纸感背景",
+        "浅米色侧栏",
+        "书卷式标题与低饱和强调",
+        "细边框与轻阴影卡片"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\ui_kits\\website\\index.html",
+      "componentPlan": [
+        {
+          "slug": "navigation",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-navigation.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\navigation.json"
+        },
+        {
+          "slug": "chat-bubble",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-chat-bubble.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\chat-bubble.json"
+        },
+        {
+          "slug": "input",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-input.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\input.json"
+        },
+        {
+          "slug": "card",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-card.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\card.json"
+        },
+        {
+          "slug": "badge",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-badge.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\badge.json"
+        },
+        {
+          "slug": "button",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-button.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\button.json"
+        }
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "侧栏内容折叠与展开状态",
+        "长文件名与引用列表换行"
+      ],
+      "generationNodeId": "gen-page-chat-simple",
+      "generationPath": [
+        "gen-project-shell",
+        "gen-page-chat-simple"
+      ],
+      "inheritedFragments": [
+        "partials/project-shell.html"
+      ],
+      "privateRegions": [
+        "expanded sidebar KB & history controls",
+        "conversation stream",
+        "composer area",
+        "document upload zone",
+        "reference strip"
+      ],
+      "mutableSlots": [
+        "activeNavItem",
+        "pageTitle",
+        "pageEyebrow",
+        "pageLead",
+        "topbarStatus"
+      ]
+    },
+    {
+      "nodeId": "page-chat-simple-v2",
+      "slug": "chat-simple-v2",
+      "title": "主对话页 · 聚焦模式 · 优化布局",
+      "htmlSrc": "pages/chat-simple-v2.html",
+      "pageIndex": 5,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "comparison-from-source",
+      "sourcePageId": "page-chat-simple",
+      "sourceHtmlSrc": "pages/chat-simple.html",
+      "pageType": "information-dense",
+      "businessScenario": "侧边栏底部分组设置与关于入口，设置改为醒目按钮样式",
+      "visualNorthStar": "侧边栏内容区保持安静，系统功能入口收敛到底部操作区，设置按钮作为唯一强调色行动点。",
+      "compositionPattern": "sidebar-control + focused-conversation single column",
+      "continuityAnchors": [
+        "温暖纸感背景",
+        "浅米色侧栏",
+        "书卷式标题与低饱和强调",
+        "细边框与轻阴影卡片"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\ui_kits\\website\\index.html",
+      "componentPlan": [
+        {
+          "slug": "navigation",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-navigation.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\navigation.json"
+        },
+        {
+          "slug": "chat-bubble",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-chat-bubble.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\chat-bubble.json"
+        },
+        {
+          "slug": "input",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-input.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\input.json"
+        },
+        {
+          "slug": "card",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-card.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\card.json"
+        },
+        {
+          "slug": "badge",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-badge.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\badge.json"
+        },
+        {
+          "slug": "button",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-button.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\button.json"
+        }
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "侧边栏底部按钮与内容区分隔"
+      ],
+      "generationNodeId": "gen-page-chat-simple-v2",
+      "generationPath": [
+        "gen-project-shell",
+        "gen-page-chat-simple-v2"
+      ],
+      "inheritedFragments": [
+        "partials/project-shell.html"
+      ],
+      "privateRegions": [
+        "sidebar bottom utility section",
+        "conversation stream",
+        "composer area",
+        "document upload zone",
+        "reference strip"
+      ],
+      "mutableSlots": [
+        "activeNavItem",
+        "pageTitle",
+        "pageEyebrow",
+        "pageLead",
+        "topbarStatus"
+      ]
+    },
+    {
+      "nodeId": "page-settings",
+      "slug": "settings",
+      "title": "设置页",
+      "htmlSrc": "pages/settings.html",
+      "pageIndex": 2,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "task-driven",
+      "businessScenario": "配置内网 API、模型参数并进行连接测试",
+      "visualNorthStar": "把技术配置做得像受控的表单书页，参数清晰但不显得工程化。",
+      "compositionPattern": "structured form editorial layout",
+      "continuityAnchors": [
+        "温暖纸感背景",
+        "浅米色侧栏",
+        "书卷式标题与低饱和强调",
+        "细边框与轻阴影卡片"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\ui_kits\\website\\index.html",
+      "componentPlan": [
+        {
+          "slug": "navigation",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-navigation.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\navigation.json"
+        },
+        {
+          "slug": "input",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-input.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\input.json"
+        },
+        {
+          "slug": "card",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-card.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\card.json"
+        },
+        {
+          "slug": "button",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-button.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\button.json"
+        },
+        {
+          "slug": "badge",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-badge.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\badge.json"
+        }
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "表单行较多",
+        "帮助文案较长"
+      ],
+      "generationNodeId": "gen-page-settings",
+      "generationPath": [
+        "gen-project-shell",
+        "gen-page-settings"
+      ],
+      "inheritedFragments": [
+        "partials/project-shell.html"
+      ],
+      "privateRegions": [
+        "api connection form",
+        "model configuration cards",
+        "connection test result",
+        "deployment notes"
+      ],
+      "mutableSlots": [
+        "activeNavItem",
+        "pageTitle",
+        "pageEyebrow",
+        "pageLead",
+        "topbarStatus"
+      ]
+    },
+    {
+      "nodeId": "page-about",
+      "slug": "about",
+      "title": "关于页",
+      "htmlSrc": "pages/about.html",
+      "pageIndex": 3,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "showcase",
+      "businessScenario": "说明产品定位、部署方式、硬件门槛与隐私承诺",
+      "visualNorthStar": "像一页产品说明册，强调轻量部署和本地可信，而不是营销张扬。",
+      "compositionPattern": "editorial split hero + evidence cards",
+      "continuityAnchors": [
+        "温暖纸感背景",
+        "浅米色侧栏",
+        "书卷式标题与低饱和强调",
+        "细边框与轻阴影卡片"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\ui_kits\\website\\index.html",
+      "componentPlan": [
+        {
+          "slug": "navigation",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-navigation.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\navigation.json"
+        },
+        {
+          "slug": "card",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-card.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\card.json"
+        },
+        {
+          "slug": "badge",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-badge.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\badge.json"
+        },
+        {
+          "slug": "button",
+          "contractKind": "legacy-json",
+          "previewFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\preview\\component-button.html",
+          "contractFile": "c:\\Users\\24403\\.trae\\design_libraries\\dl_builtin_claude\\components\\button.json"
+        }
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "规格表格换行",
+        "信息说明过长"
+      ],
+      "generationNodeId": "gen-page-about",
+      "generationPath": [
+        "gen-project-shell",
+        "gen-page-about"
+      ],
+      "inheritedFragments": [
+        "partials/project-shell.html"
+      ],
+      "privateRegions": [
+        "product positioning hero",
+        "hardware requirements summary",
+        "deployment comparison",
+        "privacy and local-first promise"
+      ],
+      "mutableSlots": [
+        "activeNavItem",
+        "pageTitle",
+        "pageEyebrow",
+        "pageLead",
+        "topbarStatus"
+      ]
+    }
+  ],
+  "assets": [],
+  "wiringPlan": [
+    {
+      "sourceNodeId": "page-chat",
+      "domId": "cta-settings",
+      "targetPageId": "page-settings"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "cta-about",
+      "targetPageId": "page-about"
+    }
+  ],
+  "hiddenInteractionPlan": [
+    {
+      "sourceNodeId": "page-chat",
+      "domId": "nav-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-chat",
+      "domId": "nav-about",
+      "targetPageId": "page-about",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "nav-chat",
+      "targetPageId": "page-chat",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "nav-about",
+      "targetPageId": "page-about",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-settings",
+      "domId": "back-chat",
+      "targetPageId": "page-chat",
+      "hideEdge": true,
+      "reason": "return"
+    },
+    {
+      "sourceNodeId": "page-about",
+      "domId": "nav-chat",
+      "targetPageId": "page-chat",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-about",
+      "domId": "nav-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "global nav"
+    },
+    {
+      "sourceNodeId": "page-about",
+      "domId": "back-settings",
+      "targetPageId": "page-settings",
+      "hideEdge": true,
+      "reason": "return"
+    }
+  ]
+}
