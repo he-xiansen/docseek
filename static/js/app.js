@@ -18,9 +18,22 @@ function docseekApp() {
         showKbModal: false,
         newKbName: '',
 
+        // -- 首次配置向导 --
+        showSetupWizard: false,
+        wizardConfig: {
+            api_base_url: '',
+            api_key: '',
+            chat_model: 'deepseek-v4-pro',
+            embedding_model: 'doubao-embedding-vision',
+            history_turns: 5,
+        },
+        wizardSaving: false,
+        wizardError: '',
+
         // -- 初始化 --
         async init() {
             await this.loadKbList();
+            this.checkSetupWizard();
             this.pollStatus();
             setInterval(() => this.pollStatus(), 5000);
         },
@@ -262,6 +275,64 @@ function docseekApp() {
                     }
                 }
             } catch (e) { /* ignore */ }
+        },
+
+        // -- 首次配置向导 --
+        async checkSetupWizard() {
+            try {
+                const res = await fetch('/api/config');
+                const data = await res.json();
+                if (data.ok) {
+                    const cfg = data.data;
+                    if (!cfg.api_base_url || !cfg.api_key) {
+                        this.showSetupWizard = true;
+                        this.wizardConfig.api_base_url = cfg.api_base_url || '';
+                        this.wizardConfig.api_key = cfg.api_key || '';
+                        this.wizardConfig.chat_model = cfg.chat_model || 'deepseek-v4-pro';
+                        this.wizardConfig.embedding_model = cfg.embedding_model || 'doubao-embedding-vision';
+                        this.wizardConfig.history_turns = cfg.history_turns || 5;
+                    }
+                }
+            } catch (e) {
+                this.showSetupWizard = true;
+            }
+        },
+
+        async saveSetupWizard() {
+            this.wizardSaving = true;
+            this.wizardError = '';
+            try {
+                const res = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.wizardConfig),
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    this.wizardError = data.error || '保存失败';
+                    this.wizardSaving = false;
+                    return;
+                }
+                const testRes = await fetch('/api/config/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.wizardConfig),
+                });
+                const testData = await testRes.json();
+                if (!testData.ok) {
+                    this.wizardError = '连接测试失败，请检查配置。配置已保存，可稍后在设置中修改。';
+                    this.showSetupWizard = false;
+                } else {
+                    this.showSetupWizard = false;
+                }
+            } catch (e) {
+                this.wizardError = '网络错误：' + e.message;
+            }
+            this.wizardSaving = false;
+        },
+
+        skipSetupWizard() {
+            this.showSetupWizard = false;
         },
     };
 }

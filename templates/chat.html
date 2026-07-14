@@ -388,6 +388,56 @@
             </div>
         </div>
     </div>
+    <!-- 首次配置向导 -->
+    <div class="modal-overlay" x-show="showSetupWizard" x-cloak
+         style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);">
+      <div class="modal-content" style="background:var(--claude-card);border-radius:16px;padding:32px;max-width:520px;width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);"
+           @click.stop="">
+        <h2 style="font-size:20px;font-weight:600;margin-bottom:8px;">欢迎使用 docseek</h2>
+        <p style="color:var(--claude-muted-foreground);margin-bottom:24px;font-size:14px;">
+          首次使用，请配置 API 连接信息。这些信息将保存在本地配置文件中。
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <label class="field">
+            <span class="field-label">服务地址 (Base URL)</span>
+            <input class="input-shell" type="text" x-model="wizardConfig.api_base_url"
+                   placeholder="https://ark.cn-beijing.volces.com/api/plan/v3">
+          </label>
+          <label class="field">
+            <span class="field-label">API 密钥</span>
+            <input class="input-shell" type="password" x-model="wizardConfig.api_key" placeholder="sk-...">
+          </label>
+          <label class="field">
+            <span class="field-label">对话模型</span>
+            <input class="input-shell" type="text" x-model="wizardConfig.chat_model"
+                   placeholder="deepseek-v4-pro">
+          </label>
+          <label class="field">
+            <span class="field-label">嵌入模型</span>
+            <input class="input-shell" type="text" x-model="wizardConfig.embedding_model"
+                   placeholder="doubao-embedding-vision">
+          </label>
+          <label class="field">
+            <span class="field-label">历史轮次</span>
+            <input class="input-shell" type="number" min="1" max="20" x-model.number="wizardConfig.history_turns">
+          </label>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;">
+          <button class="button-secondary" type="button" @click="skipSetupWizard()"
+                  style="flex:1;">跳过，稍后设置</button>
+          <button class="button-primary" type="button" @click="saveSetupWizard()"
+                  :disabled="!wizardConfig.api_base_url.trim() || wizardSaving"
+                  style="flex:1;">
+            <span x-show="!wizardSaving">测试并保存</span>
+            <span x-show="wizardSaving">测试中...</span>
+          </button>
+        </div>
+        <p x-show="wizardError" x-text="wizardError"
+           style="color:var(--claude-destructive);margin-top:12px;font-size:13px;"></p>
+      </div>
+    </div>
 
 </body>
 </html>
