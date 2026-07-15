@@ -36,11 +36,12 @@ def _save_conversations(convs):
 
 def _embed_query(query, cfg):
     """向量化查询"""
+    from config import get_embedding_config
     with httpx.Client(timeout=30.0) as client:
-        base_url = cfg["api_base_url"].rstrip("/")
+        base_url, api_key = get_embedding_config(cfg)
         headers = {}
-        if cfg.get("api_key"):
-            headers["Authorization"] = f"Bearer {cfg['api_key']}"
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
 
         payload = {
             "model": cfg["embedding_model"],
@@ -59,7 +60,7 @@ def _embed_query(query, cfg):
         return data["data"][0]["embedding"]
 
 
-def _build_messages(context_chunks, history_messages, user_query, history_turns):
+def _build_messages(context_chunks, history_messages, user_query, keep_all_history, history_turns):
     """构建 Chat API messages"""
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 
@@ -74,12 +75,20 @@ def _build_messages(context_chunks, history_messages, user_query, history_turns)
             "content": f"以下是从文档中检索到的相关片段：\n\n{context_text}",
         })
 
-    # 拼入对话历史（最近 N 轮）
-    if history_messages and history_turns > 0:
-        recent = [
-            {"role": m["role"], "content": m["content"]}
-            for m in history_messages[-(history_turns * 2):]
-        ]
+    # 拼入对话历史
+    if history_messages:
+        if keep_all_history:
+            recent = [
+                {"role": m["role"], "content": m["content"]}
+                for m in history_messages
+            ]
+        elif history_turns > 0:
+            recent = [
+                {"role": m["role"], "content": m["content"]}
+                for m in history_messages[-(history_turns * 2):]
+            ]
+        else:
+            recent = []
         messages.extend(recent)
 
     # 拼入当前问题
@@ -91,14 +100,16 @@ def _build_messages(context_chunks, history_messages, user_query, history_turns)
 def chat(conversation_id, kb_id, message, conv_manager):
     """RAG 对话生成器，yield SSE 事件"""
     cfg = load_config()
-    history_turns = cfg.get("history_turns", 5)
+    keep_all_history = cfg.get("keep_all_history", True)
+    history_turns = cfg.get("history_turns", 10)
 
     try:
         # 1. 查询向量化
         query_vector = _embed_query(message, cfg)
 
         # 2. 向量检索
-        references = vector_search(kb_id, query_vector, top_k=5)
+        top_k = cfg.get("top_k", 5)
+        references = vector_search(kb_id, query_vector, top_k=top_k)
 
         # 3. 发送引用片段
         yield {
@@ -115,7 +126,7 @@ def chat(conversation_id, kb_id, message, conv_manager):
 
         # 4. 拼提示词
         history = conv_manager.get_messages(conversation_id)
-        messages = _build_messages(references, history, message, history_turns)
+        messages = _build_messages(references, history, message, keep_all_history, history_turns)
 
         # 5. 调用 Chat API（流式）
         base_url = cfg["api_base_url"].rstrip("/")
@@ -127,7 +138,7 @@ def chat(conversation_id, kb_id, message, conv_manager):
             "model": cfg["chat_model"],
             "messages": messages,
             "stream": True,
-            "temperature": 0.7,
+            "temperature": cfg.get("temperature", 0.7),
             "max_tokens": 2048,
         }
 

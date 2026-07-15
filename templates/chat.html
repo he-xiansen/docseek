@@ -389,73 +389,119 @@
         </div>
     </div>
     <!-- 首次配置向导 -->
-    <div class="wizard-overlay" x-show="showSetupWizard" x-cloak
-         style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);">
-      <div class="wizard-card" @click.stop=""
-           style="background:var(--claude-card);border-radius:20px;width:480px;max-width:92vw;max-height:88vh;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;">
+    <div x-show="showSetupWizard" x-cloak
+         @keydown.escape.window="skipSetupWizard()"
+         class="wizard-overlay"
+         style="background:rgba(0,0,0,.55);">
+      <div @click.stop=""
+           style="background:var(--claude-card);border:1px solid var(--claude-border);border-radius:20px;width:480px;max-width:92vw;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;">
 
         <!-- Step 1 -->
-        <div x-show="wizardStep === 1" style="display:flex;flex-direction:column;flex:1;">
-          <div style="padding:40px 36px 0;">
+        <div x-show="wizardStep === 1" class="flex flex-col">
+          <div style="padding:36px 36px 0;">
             <div style="width:48px;height:48px;border-radius:14px;background:var(--claude-primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-              <span class="icon" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');background:var(--claude-primary-foreground);"></span>
+              <span data-icon style="width:24px;height:24px;display:block;background:var(--claude-primary-foreground);-webkit-mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');mask-image:url('/static/icons/dl_builtin_claude/folder-open.svg');"></span>
             </div>
-            <h2 style="font-size:22px;font-weight:600;margin-bottom:6px;">欢迎使用 docseek</h2>
-            <p style="color:var(--claude-muted-foreground);font-size:14px;margin-bottom:28px;line-height:1.6;">
+            <h2 style="font-size:22px;font-weight:600;margin:0 0 6px;color:var(--claude-card-foreground);">欢迎使用 docseek</h2>
+            <p style="color:var(--claude-muted-foreground);font-size:14px;margin:0 0 28px;line-height:1.6;">
               本地文档智能检索与对话工具。请配置 API 连接信息以开始使用。
             </p>
-            <label class="field" style="margin-bottom:16px;">
-              <span class="field-label">服务地址 (Base URL)</span>
-              <input class="input-shell" type="text" x-model="wizardConfig.api_base_url"
-                     placeholder="https://ark.cn-beijing.volces.com/api/plan/v3">
-            </label>
-            <label class="field" style="margin-bottom:16px;">
-              <span class="field-label">API 密钥</span>
-              <input class="input-shell" type="password" x-model="wizardConfig.api_key" placeholder="sk-...">
-            </label>
-            <label class="field" style="margin-bottom:8px;">
-              <span class="field-label">对话模型</span>
-              <input class="input-shell" type="text" x-model="wizardConfig.chat_model" placeholder="deepseek-v4-pro">
-            </label>
+
+            <div style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">服务地址 (Base URL)</label>
+              <input type="text" x-model="wizardConfig.api_base_url"
+                     placeholder=""
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">API 密钥</label>
+              <input type="password" x-model="wizardConfig.api_key" placeholder="sk-..."
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
+
+            <div>
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">对话模型</label>
+              <input type="text" x-model="wizardConfig.chat_model" placeholder="deepseek-v4-pro"
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
           </div>
-          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--claude-border);">
+
+          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:6px;border-top:1px solid var(--claude-border);">
             <span style="font-size:12px;color:var(--claude-muted-foreground);">步骤 1 / 2</span>
             <div style="display:flex;gap:10px;">
-              <button class="button-secondary" type="button" @click="skipSetupWizard()" style="font-size:13px;">跳过</button>
-              <button class="button-primary" type="button" @click="wizardNext()"
+              <button type="button" @click="skipSetupWizard()"
+                      style="min-height:38px;padding:0 18px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-muted);color:var(--claude-muted-foreground);font-size:13px;font-weight:500;cursor:pointer;">稍后配置</button>
+              <button type="button" @click="wizardNext()"
                       :disabled="!wizardConfig.api_base_url.trim() || !wizardConfig.api_key.trim()"
-                      style="font-size:13px;">下一步</button>
+                      :style="(!wizardConfig.api_base_url.trim() || !wizardConfig.api_key.trim()) ? 'min-height:38px;padding:0 18px;border:none;border-radius:12px;background:var(--claude-muted);color:var(--claude-muted-foreground);font-size:13px;font-weight:500;cursor:not-allowed;opacity:0.6;' : 'min-height:38px;padding:0 18px;border:none;border-radius:12px;background:var(--claude-primary);color:var(--claude-primary-foreground);font-size:13px;font-weight:500;cursor:pointer;'">下一步</button>
             </div>
           </div>
         </div>
 
         <!-- Step 2 -->
-        <div x-show="wizardStep === 2" style="display:flex;flex-direction:column;flex:1;">
-          <div style="padding:40px 36px 0;">
+        <div x-show="wizardStep === 2" class="flex flex-col">
+          <div style="padding:36px 36px 0;">
             <div style="width:48px;height:48px;border-radius:14px;background:var(--claude-primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-              <span class="icon" style="width:24px;height:24px;-webkit-mask-image:url('/static/icons/dl_builtin_claude/file.svg');mask-image:url('/static/icons/dl_builtin_claude/file.svg');background:var(--claude-primary-foreground);"></span>
+              <span data-icon style="width:24px;height:24px;display:block;background:var(--claude-primary-foreground);-webkit-mask-image:url('/static/icons/dl_builtin_claude/file.svg');mask-image:url('/static/icons/dl_builtin_claude/file.svg');"></span>
             </div>
-            <h2 style="font-size:22px;font-weight:600;margin-bottom:6px;">模型与参数</h2>
-            <p style="color:var(--claude-muted-foreground);font-size:14px;margin-bottom:28px;line-height:1.6;">
+            <h2 style="font-size:22px;font-weight:600;margin:0 0 6px;color:var(--claude-card-foreground);">模型与参数</h2>
+            <p style="color:var(--claude-muted-foreground);font-size:14px;margin:0 0 28px;line-height:1.6;">
               配置文档嵌入模型与对话行为参数。
             </p>
-            <label class="field" style="margin-bottom:16px;">
-              <span class="field-label">嵌入模型</span>
-              <input class="input-shell" type="text" x-model="wizardConfig.embedding_model" placeholder="doubao-embedding-vision">
-            </label>
-            <label class="field" style="margin-bottom:8px;">
-              <span class="field-label">对话历史轮次</span>
-              <input class="input-shell" type="number" min="1" max="20" x-model.number="wizardConfig.history_turns">
-              <p class="field-help">每次对话保留最近 N 轮历史，避免 token 超限。</p>
-            </label>
+
+            <div style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">嵌入服务地址</label>
+              <select x-model="wizardConfig.embed_use_custom"
+                      style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;appearance:none;cursor:pointer;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 14px center;">
+                <option value="reuse">复用对话模型地址</option>
+                <option value="custom">自定义嵌入服务</option>
+              </select>
+            </div>
+
+            <div x-show="wizardConfig.embed_use_custom === 'custom'" style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">嵌入服务地址 (URL)</label>
+              <input type="text" x-model="wizardConfig.embed_base_url"
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
+
+            <div x-show="wizardConfig.embed_use_custom === 'custom'" style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">嵌入服务 API 密钥</label>
+              <input type="password" x-model="wizardConfig.embed_api_key"
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">嵌入模型</label>
+              <input type="text" x-model="wizardConfig.embedding_model"
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:8px;">对话历史</label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);">
+                <input type="checkbox" x-model="wizardConfig.keep_all_history"
+                       style="width:16px;height:16px;accent-color:var(--claude-primary);cursor:pointer;">
+                <span style="font-size:14px;color:var(--claude-foreground);">保留全部对话历史</span>
+              </label>
+            </div>
+
+            <div x-show="!wizardConfig.keep_all_history">
+              <label style="display:block;font-size:13px;font-weight:500;color:var(--claude-card-foreground);margin-bottom:6px;">保留最近 N 轮</label>
+              <input type="number" min="1" x-model.number="wizardConfig.history_turns"
+                     style="display:block;width:100%;min-height:40px;padding:0 14px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-background);color:var(--claude-foreground);font-size:14px;outline:none;box-sizing:border-box;">
+              <p style="color:var(--claude-muted-foreground);font-size:12px;margin:6px 0 0;line-height:1.5;">每轮包含一次用户提问和模型回复，轮次越多上下文越长。</p>
+            </div>
           </div>
-          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--claude-border);">
+
+          <div style="padding:20px 36px 28px;display:flex;justify-content:space-between;align-items:center;margin-top:6px;border-top:1px solid var(--claude-border);">
             <span style="font-size:12px;color:var(--claude-muted-foreground);">步骤 2 / 2</span>
             <div style="display:flex;gap:10px;">
-              <button class="button-secondary" type="button" @click="wizardStep = 1" style="font-size:13px;">上一步</button>
-              <button class="button-primary" type="button" @click="saveSetupWizard()"
+              <button type="button" @click="wizardStep = 1"
+                      style="min-height:38px;padding:0 18px;border:1px solid var(--claude-border);border-radius:12px;background:var(--claude-muted);color:var(--claude-muted-foreground);font-size:13px;font-weight:500;cursor:pointer;">上一步</button>
+              <button type="button" @click="saveSetupWizard()"
                       :disabled="wizardSaving"
-                      style="font-size:13px;">
+                      :style="wizardSaving ? 'min-height:38px;padding:0 18px;border:none;border-radius:12px;background:var(--claude-muted);color:var(--claude-muted-foreground);font-size:13px;font-weight:500;cursor:not-allowed;opacity:0.6;' : 'min-height:38px;padding:0 18px;border:none;border-radius:12px;background:var(--claude-primary);color:var(--claude-primary-foreground);font-size:13px;font-weight:500;cursor:pointer;'">
                 <span x-show="!wizardSaving">完成</span>
                 <span x-show="wizardSaving">保存中...</span>
               </button>

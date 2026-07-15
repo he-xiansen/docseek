@@ -23,9 +23,15 @@ function docseekApp() {
         wizardConfig: {
             api_base_url: '',
             api_key: '',
-            chat_model: 'deepseek-v4-pro',
-            embedding_model: 'doubao-embedding-vision',
-            history_turns: 5,
+            chat_model: '',
+            embedding_model: '',
+            keep_all_history: true,
+            history_turns: 10,
+            top_k: 5,
+            temperature: 0.7,
+            embed_use_custom: 'reuse',
+            embed_base_url: '',
+            embed_api_key: '',
         },
         wizardSaving: false,
         wizardError: '',
@@ -280,7 +286,7 @@ function docseekApp() {
         // -- 首次配置向导 --
         async checkSetupWizard() {
             try {
-                const res = await fetch('/api/config');
+                const res = await fetch('/api/config/edit');
                 const data = await res.json();
                 if (data.ok) {
                     const cfg = data.data;
@@ -289,9 +295,13 @@ function docseekApp() {
                         this.wizardStep = 1;
                         this.wizardConfig.api_base_url = cfg.api_base_url || '';
                         this.wizardConfig.api_key = cfg.api_key || '';
-                        this.wizardConfig.chat_model = cfg.chat_model || 'deepseek-v4-pro';
-                        this.wizardConfig.embedding_model = cfg.embedding_model || 'doubao-embedding-vision';
-                        this.wizardConfig.history_turns = cfg.history_turns || 5;
+                        this.wizardConfig.chat_model = cfg.chat_model || '';
+                        this.wizardConfig.embedding_model = cfg.embedding_model || '';
+                        this.wizardConfig.keep_all_history = cfg.keep_all_history !== false;
+                        this.wizardConfig.history_turns = cfg.history_turns || 10;
+                        this.wizardConfig.embed_use_custom = cfg.embed_use_custom || 'reuse';
+                        this.wizardConfig.embed_base_url = cfg.embed_base_url || '';
+                        this.wizardConfig.embed_api_key = cfg.embed_api_key || '';
                     }
                 }
             } catch (e) {
@@ -349,26 +359,59 @@ function settingsPage() {
         config: {
             api_base_url: '',
             api_key: '',
-            embedding_model: 'doubao-embedding-vision',
+            embedding_model: '',
             chat_model: 'deepseek-v4-pro',
-            history_turns: 5,
+            keep_all_history: true,
+            history_turns: 10,
+            top_k: 5,
+            temperature: 0.7,
+            embed_use_custom: 'reuse',
+            embed_base_url: '',
+            embed_api_key: '',
         },
-        testResult: '',
-        testOk: null,
+        // 对话测试
+        testChatResult: '',
+        testChatOk: null,
+        testChatLoading: false,
+        testChatMs: null,
+        testModels: [],
+        // 嵌入测试
+        testEmbedResult: '',
+        testEmbedOk: null,
+        testEmbedLoading: false,
+        // UI
+        showApiKey: false,
+        showEmbedKey: false,
+        // 通用
+        dirty: false,
+        _savedConfig: null,
+        _observer: null,
 
         async init() {
             await this.loadConfig();
+            this._savedConfig = JSON.stringify(this.config);
+            this.$watch('config', () => {
+                if (this._savedConfig !== null) {
+                    this.dirty = JSON.stringify(this.config) !== this._savedConfig;
+                }
+            }, { deep: true });
+            // 等 Alpine 渲染完成后启动 scrollspy
+            this.$nextTick(() => { this._initScrollspy(); });
         },
 
         async loadConfig() {
             try {
-                const res = await fetch('/api/config');
+                const res = await fetch('/api/config/edit');
                 const data = await res.json();
-                if (data.ok) this.config = data.data;
+                if (data.ok) {
+                    this.config = data.data;
+                    this._savedConfig = JSON.stringify(this.config);
+                }
             } catch (e) { console.error('loadConfig:', e); }
         },
 
         async save() {
+            if (!this.dirty) return;
             try {
                 const res = await fetch('/api/config', {
                     method: 'POST',
@@ -377,7 +420,8 @@ function settingsPage() {
                 });
                 const data = await res.json();
                 if (data.ok) {
-                    alert('配置已保存');
+                    this.dirty = false;
+                    this._savedConfig = JSON.stringify(this.config);
                 } else {
                     alert('保存失败: ' + (data.error || '未知错误'));
                 }
@@ -386,9 +430,12 @@ function settingsPage() {
             }
         },
 
-        async testConnection() {
-            this.testResult = '正在测试...';
-            this.testOk = null;
+        async testChatConnection() {
+            this.testChatResult = '';
+            this.testChatOk = null;
+            this.testChatLoading = true;
+            this.testChatMs = null;
+            this.testModels = [];
             try {
                 const res = await fetch('/api/config/test', {
                     method: 'POST',
@@ -397,16 +444,67 @@ function settingsPage() {
                 });
                 const data = await res.json();
                 if (data.ok && data.data) {
-                    this.testResult = data.data.message;
-                    this.testOk = true;
+                    this.testChatResult = data.data.message || '已连接';
+                    this.testChatOk = true;
+                    this.testChatMs = data.data.chat_ms || null;
+                    this.testModels = data.data.models || [];
                 } else {
-                    this.testResult = data.data ? data.data.message : '测试失败';
-                    this.testOk = false;
+                    this.testChatResult = data.data ? data.data.message : '连接失败';
+                    this.testChatOk = false;
                 }
             } catch (e) {
-                this.testResult = '测试失败: ' + e.message;
-                this.testOk = false;
+                this.testChatResult = '测试失败: ' + e.message;
+                this.testChatOk = false;
             }
+            this.testChatLoading = false;
+        },
+
+        async testEmbedConnection() {
+            this.testEmbedResult = '';
+            this.testEmbedOk = null;
+            this.testEmbedLoading = true;
+            try {
+                const res = await fetch('/api/config/test-embed', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.config),
+                });
+                const data = await res.json();
+                if (data.ok && data.data) {
+                    this.testEmbedResult = data.data.message || '已连接';
+                    this.testEmbedOk = true;
+                } else {
+                    this.testEmbedResult = data.data ? data.data.message : '连接失败';
+                    this.testEmbedOk = false;
+                }
+            } catch (e) {
+                this.testEmbedResult = '测试失败: ' + e.message;
+                this.testEmbedOk = false;
+            }
+            this.testEmbedLoading = false;
+        },
+
+        _initScrollspy() {
+            // 获取所有 section card 和对应的侧边栏链接
+            const sections = document.querySelectorAll('.card[id]');
+            const links = document.querySelectorAll('.sidebar-subnav a[data-section]');
+            if (!sections.length || !links.length) return;
+
+            const linkMap = {};
+            links.forEach(a => { linkMap[a.dataset.section] = a; });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        links.forEach(a => a.classList.remove('active'));
+                        if (linkMap[id]) linkMap[id].classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+            sections.forEach(s => observer.observe(s));
+            this._observer = observer;
         },
     };
 }

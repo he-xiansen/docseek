@@ -8,10 +8,12 @@ from flask import (
 from config import load_config, save_config, test_connection
 from db import create_kb, delete_kb, list_kb, delete_doc_chunks
 from document import upload, list_docs, delete_doc, get_doc
+import httpx
 from indexing import start_indexing
 from rag import chat, stop_chat, ConversationManager
 
 app = Flask(__name__)
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 conv_manager = ConversationManager()
 
 # ===== 页面路由 =====
@@ -39,7 +41,15 @@ def api_get_config():
     # API Key 脱敏
     if cfg.get("api_key"):
         cfg["api_key"] = cfg["api_key"][:8] + "****" if len(cfg["api_key"]) > 8 else "****"
+    if cfg.get("embed_api_key"):
+        cfg["embed_api_key"] = cfg["embed_api_key"][:8] + "****" if len(cfg["embed_api_key"]) > 8 else "****"
     return jsonify({"ok": True, "data": cfg})
+
+
+@app.route("/api/config/edit", methods=["GET"])
+def api_get_config_for_edit():
+    """设置页编辑用：返回真实配置，便于查看和修改密钥。仅本地单用户使用。"""
+    return jsonify({"ok": True, "data": load_config()})
 
 
 @app.route("/api/config", methods=["POST"])
@@ -47,22 +57,21 @@ def api_save_config():
     cfg = request.get_json(silent=True)
     if not cfg:
         return jsonify({"ok": False, "error": "配置数据为空"}), 400
+    old_cfg = load_config()
     # 如果 API Key 未修改（仍为脱敏值），保留原有 Key
     if cfg.get("api_key", "").endswith("****"):
-        old_cfg = load_config()
         cfg["api_key"] = old_cfg.get("api_key", "")
+    if cfg.get("embed_api_key", "").endswith("****"):
+        cfg["embed_api_key"] = old_cfg.get("embed_api_key", "")
     save_config(cfg)
-    # 返回时脱敏
-    if cfg.get("api_key"):
-        cfg["api_key"] = cfg["api_key"][:8] + "****" if len(cfg["api_key"]) > 8 else "****"
     return jsonify({"ok": True, "data": cfg})
 
 
 @app.route("/api/config/test", methods=["POST"])
 def api_test_config():
     cfg = request.get_json() or load_config()
-    ok, message, models = test_connection(cfg)
-    return jsonify({"ok": ok, "data": {"message": message, "models": models}})
+    ok, message, models, chat_ms = test_connection(cfg)
+    return jsonify({"ok": ok, "data": {"message": message, "models": models, "chat_ms": chat_ms}})
 
 
 # ===== 知识库管理 =====
@@ -243,12 +252,53 @@ def api_stop_chat():
     return jsonify({"ok": True})
 
 
+@app.route("/api/config/test-embed", methods=["POST"])
+def api_test_embed_config():
+    """单独测试嵌入服务连接"""
+    cfg = request.get_json() or load_config()
+    from config import get_embedding_config
+    import time
+
+    base_url, api_key = get_embedding_config(cfg)
+    model = cfg.get("embedding_model", "")
+
+    if not base_url:
+        return jsonify({"ok": False, "data": {"message": "嵌入服务地址未配置"}})
+    if not model:
+        return jsonify({"ok": False, "data": {"message": "嵌入模型名称未配置"}})
+
+    headers = {}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    try:
+        t0 = time.time()
+        resp = httpx.post(
+            f"{base_url}/embeddings",
+            json={"model": model, "input": ["test"]},
+            headers=headers,
+            timeout=15.0,
+        )
+        embed_ms = int((time.time() - t0) * 1000)
+        if resp.status_code == 401:
+            return jsonify({"ok": False, "data": {"message": "嵌入服务 API Key 无效 (401)"}})
+        if resp.status_code in (200, 400):
+            return jsonify({"ok": True, "data": {"message": f"嵌入服务可达 · {embed_ms} ms"}})
+        return jsonify({"ok": False, "data": {"message": f"嵌入服务异常 ({resp.status_code})"}})
+    except httpx.ConnectError:
+        return jsonify({"ok": False, "data": {"message": "无法连接到嵌入服务地址"}})
+    except httpx.TimeoutException:
+        return jsonify({"ok": False, "data": {"message": "嵌入服务连接超时"}})
+    except Exception as e:
+        return jsonify({"ok": False, "data": {"message": f"连接失败: {str(e)}"}})
+
+
 # ===== 状态 =====
 
 @app.route("/api/status", methods=["GET"])
 def api_status():
     cfg = load_config()
-    ok, msg, _ = test_connection(cfg)
+    ok, msg, _, _ = test_connection(cfg)
 
     # 统计索引进度
     from document import _load_meta

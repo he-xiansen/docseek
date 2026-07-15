@@ -66,12 +66,13 @@ def _parse_document(filepath):
 
 def _embed_chunks(chunks, cfg):
     """批量调用 Embedding API，返回向量列表"""
+    from config import get_embedding_config
     all_vectors = []
     with httpx.Client(timeout=60.0) as client:
-        base_url = cfg["api_base_url"].rstrip("/")
+        base_url, api_key = get_embedding_config(cfg)
         headers = {}
-        if cfg.get("api_key"):
-            headers["Authorization"] = f"Bearer {cfg['api_key']}"
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
 
         for i in range(0, len(chunks), BATCH_SIZE):
             batch = chunks[i:i + BATCH_SIZE]
